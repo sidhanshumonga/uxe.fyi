@@ -26,3 +26,7 @@ export interface PreviewSnippet {
   trigger: Trigger;
   code: Pick<SnippetCode, 'html' | 'css' | 'js'>;
 }
+
+/** The catalog keeps growing, so public copy shows a rounded count: 110 → "100+", 1234 → "1200+". */
+export const roundedCount = (n: number): string =>
+  n >= 100 ? `${Math.floor(n / 100) * 100}+` : `${Math.floor(n / 10) * 10}+`;
