@@ -1,6 +1,7 @@
 import { Icon } from '@/components/Icon';
 import { getRepoStats } from '@/lib/github';
 import { SKILLS_REPO } from '@/lib/skills';
+import { roundedCount } from '@/lib/skills-types';
 
 const TREE = `uxe-skills/
 ├── .claude-plugin/marketplace.json
@@ -27,7 +28,7 @@ export async function RepoShowcase({ snippetCount }: { snippetCount: number }) {
     // Social proof only once there is some: a brand-new repo shouldn't advertise zeros.
     ...(stats && stats.stars > 0 ? ([[fmt(stats.stars), stats.stars === 1 ? 'star' : 'stars']] as [string, string][]) : []),
     ...(stats && stats.forks > 0 ? ([[fmt(stats.forks), stats.forks === 1 ? 'fork' : 'forks']] as [string, string][]) : []),
-    [String(snippetCount), 'animations'],
+    [roundedCount(snippetCount), 'animations'],
     ['4', 'skills + lint hook'],
     ['~300', 'tokens per session'],
     ['MIT', 'licence'],

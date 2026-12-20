@@ -1,5 +1,6 @@
 import { SITE_URL } from './site';
 import { SKILLS_REPO, SNIPPET_SOURCE, CATEGORY_LABELS, type Snippet } from './skills';
+import { roundedCount } from './skills-types';
 
 // schema.org structured data for /skills and /skills/[id]. The ids link the
 // graphs together so search engines see one repo, one collection, many items.
@@ -35,7 +36,7 @@ export function galleryJsonLd(snippets: Snippet[]) {
         '@id': COLLECTION_ID,
         url: `${SITE_URL}/skills`,
         name: 'Motion skills: CSS micro-interactions for AI coding agents',
-        description: `${snippets.length} performance-measured UI animations with live previews and copyable code, shipped as a Claude Code plugin and an open Agent Skill.`,
+        description: `${roundedCount(snippets.length)} performance-measured UI animations with live previews and copyable code, shipped as a Claude Code plugin and an open Agent Skill.`,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': REPO_ID },
         mainEntity: {

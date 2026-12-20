@@ -45,3 +45,13 @@ describe('preview srcdoc', () => {
     expect(doc).toContain("type === 'ux-play'");
   });
 });
+
+import { roundedCount } from '../src/lib/skills-types';
+describe('roundedCount', () => {
+  it('rounds down to a "+" figure so copy never goes stale', () => {
+    expect(roundedCount(110)).toBe('100+');
+    expect(roundedCount(199)).toBe('100+');
+    expect(roundedCount(1234)).toBe('1200+');
+    expect(roundedCount(47)).toBe('40+');
+  });
+});

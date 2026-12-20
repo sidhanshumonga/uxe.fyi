@@ -7,6 +7,7 @@ import { SkillsGallery, type GalleryItem } from './SkillsGallery';
 import { CopyButton } from './CopyButton';
 import { RepoShowcase } from './RepoShowcase';
 import { galleryJsonLd, jsonLdString } from '@/lib/skills-seo';
+import { roundedCount } from '@/lib/skills-types';
 
 export default function SkillsPage() {
   const snippets = getSnippets();
@@ -32,7 +33,7 @@ export default function SkillsPage() {
         eyebrow="Skills · ui-motion"
         title="Motion your agent"
         italic="can actually ship."
-        lead={`${snippets.length} micro-interactions from real products, as a Claude Code plugin and an open Agent Skill. Every one animates transform and opacity only, respects reduced motion, and stays under 6 KB. Hover to replay.`}
+        lead={`${roundedCount(snippets.length)} micro-interactions, many from real products, as a Claude Code plugin and an open Agent Skill. Every one animates only compositor-friendly properties, respects reduced motion, and stays under 6 KB. Hover to replay.`}
       />
 
       <section className="tight">
