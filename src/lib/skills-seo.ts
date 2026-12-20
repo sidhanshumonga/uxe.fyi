@@ -11,7 +11,7 @@ const repoNode = {
   '@type': 'SoftwareSourceCode',
   '@id': REPO_ID,
   name: 'uxe-skills: ui-motion',
-  description: 'A Claude Code plugin and open Agent Skill with production-tested CSS micro-interactions, motion rules and an animation linter for AI coding agents.',
+  description: 'A Claude Code plugin and open Agent Skill with linted, performance-measured CSS micro-interactions, motion rules and an animation linter for AI coding agents.',
   codeRepository: SKILLS_REPO,
   programmingLanguage: ['CSS', 'JavaScript', 'Swift'],
   runtimePlatform: ['Claude Code', 'Agent Skills'],
@@ -35,7 +35,7 @@ export function galleryJsonLd(snippets: Snippet[]) {
         '@id': COLLECTION_ID,
         url: `${SITE_URL}/skills`,
         name: 'Motion skills: CSS micro-interactions for AI coding agents',
-        description: `${snippets.length} production-tested UI animations with live previews and copyable code, shipped as a Claude Code plugin and an open Agent Skill.`,
+        description: `${snippets.length} performance-measured UI animations with live previews and copyable code, shipped as a Claude Code plugin and an open Agent Skill.`,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': REPO_ID },
         mainEntity: {
