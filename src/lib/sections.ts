@@ -53,9 +53,9 @@ export const SECTIONS: Record<SectionKey, Section> = {
   },
   skills: {
     path: '/skills',
-    title: 'Motion skills for AI agents: live UI animations — uxe.fyi',
+    title: 'CSS micro-interactions for AI coding agents — uxe.fyi',
     ogTitle: 'Motion your agent can actually ship',
-    description: 'Production-tested micro-interactions as a Claude Code plugin and an open Agent Skill: compositor-only, reduced-motion safe, each under 6 KB. Watch every one live and copy the code.',
+    description: 'Free, open-source CSS animations and micro-interactions for Claude Code, Codex and Cursor: live demos, copyable code, reduced-motion safe and GPU-friendly.',
     headline: ['Motion your agent', 'can actually ship.'],
   },
   community: {

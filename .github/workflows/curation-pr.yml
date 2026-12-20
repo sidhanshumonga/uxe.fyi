@@ -1,8 +1,8 @@
 name: Open curation PR
 
-# The daily curation run pushes a branch named curate/<date>-<slug> and a
-# .github/curation/PR_BODY.md describing it. This opens the pull request so
-# a human can review and merge (or close) it. Nothing here merges anything.
+# Opens a pull request for any pushed curate/* branch, using the head
+# commit's subject as the title and its body as the description.
+# A human reviews and merges or closes it; nothing here merges anything.
 on:
   push:
     branches: ['curate/**']
@@ -17,17 +17,18 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: ${{ github.ref_name }}
         run: |
-          body=".github/curation/PR_BODY.md"
-          [ -f "$body" ] || echo "Automated curation run on $BRANCH." > "$body"
-          title="$(head -n1 "$body" | sed 's/^# *//')"
+          title="$(git log -1 --format=%s)"
+          git log -1 --format=%b > /tmp/body.md
+          [ -s /tmp/body.md ] || echo "Proposed additions from $BRANCH." > /tmp/body.md
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$BRANCH" --body-file "$body"
+            gh pr edit "$BRANCH" --title "$title" --body-file /tmp/body.md
           else
-            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$body" --label curation || \
-            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$body"
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file /tmp/body.md
           fi

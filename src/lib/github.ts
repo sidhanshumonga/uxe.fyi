@@ -89,3 +89,25 @@ export async function getOpenIssues(): Promise<OpenIssue[]> {
       claimed: (i.assignees?.length ?? 0) > 0,
     }));
 }
+
+export interface RepoStats {
+  stars: number;
+  forks: number;
+  openIssues: number;
+  pushedAt: string | null;
+}
+
+/** Public stats for any repo of this account, refreshed hourly. Null when GitHub is unreachable. */
+export async function getRepoStats(repo: string): Promise<RepoStats | null> {
+  try {
+    const res = await fetch(`https://api.github.com/repos/sidhanshumonga/${repo}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      next: { revalidate: REVALIDATE },
+    });
+    if (!res.ok) return null;
+    const r = (await res.json()) as { stargazers_count: number; forks_count: number; open_issues_count: number; pushed_at: string };
+    return { stars: r.stargazers_count, forks: r.forks_count, openIssues: r.open_issues_count, pushedAt: r.pushed_at };
+  } catch {
+    return null;
+  }
+}

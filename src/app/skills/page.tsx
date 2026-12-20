@@ -5,6 +5,8 @@ import { getSnippets, isNewSnippet, toPreview, INSTALL_PLUGIN, INSTALL_SKILL, SK
 const ORDER = Object.keys(CATEGORY_LABELS);
 import { SkillsGallery, type GalleryItem } from './SkillsGallery';
 import { CopyButton } from './CopyButton';
+import { RepoShowcase } from './RepoShowcase';
+import { galleryJsonLd, jsonLdString } from '@/lib/skills-seo';
 
 export default function SkillsPage() {
   const snippets = getSnippets();
@@ -25,6 +27,7 @@ export default function SkillsPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(galleryJsonLd(snippets)) }} />
       <PageHeader
         eyebrow="Skills · ui-motion"
         title="Motion your agent"
@@ -49,8 +52,11 @@ export default function SkillsPage() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <RepoShowcase snippetCount={snippets.length} />
+
+      <section style={{ paddingTop: 0 }} aria-labelledby="sk-all">
         <div className="container">
+          <h2 id="sk-all" className="sk-h2">All animations</h2>
           <SkillsGallery items={items} />
 
           <div className="sk-cta card">
