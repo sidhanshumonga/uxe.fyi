@@ -2,7 +2,7 @@
   "name": "uxe.fyi",
   "version": "0.1.0",
   "private": true,
-  "description": "The open-source home for UX Engineering — a living handbook, a career bridge, and a community.",
+  "description": "The open-source home for UX Engineering \u2014 a living handbook, a career bridge, and a community.",
   "homepage": "https://uxe.fyi",
   "repository": {
     "type": "git",
@@ -25,6 +25,7 @@
     "lint": "eslint",
     "content:check": "npm run content:registry --silent && tsx scripts/check-content.ts",
     "content:registry": "tsx scripts/generate-breakdown-registry.ts",
+    "skills:sync": "tsx scripts/sync-skills-catalog.ts",
     "postinstall": "npm run content:registry --silent",
     "test": "vitest run",
     "test:watch": "vitest"

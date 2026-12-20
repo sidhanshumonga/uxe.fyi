@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 // One place, so the page <title>, Open Graph/Twitter tags and the generated
 // share image (opengraph-image.tsx in each section) stay in sync.
 
-export type SectionKey = 'explore' | 'learning' | 'roadmaps' | 'thinking' | 'breakdowns' | 'community' | 'resources';
+export type SectionKey = 'explore' | 'learning' | 'roadmaps' | 'thinking' | 'breakdowns' | 'skills' | 'community' | 'resources';
 
 interface Section {
   path: string;
@@ -50,6 +50,13 @@ export const SECTIONS: Record<SectionKey, Section> = {
     ogTitle: 'Interaction breakdowns',
     description: 'Real interactions taken apart, with live demos you can play with: optimistic UI, skeletons, fuzzy search, easing, undo, hover intent and more.',
     headline: ['Real interactions,', 'taken apart.'],
+  },
+  skills: {
+    path: '/skills',
+    title: 'Motion skills for AI agents: live UI animations — uxe.fyi',
+    ogTitle: 'Motion your agent can actually ship',
+    description: 'Production-tested micro-interactions as a Claude Code plugin and an open Agent Skill: compositor-only, reduced-motion safe, each under 6 KB. Watch every one live and copy the code.',
+    headline: ['Motion your agent', 'can actually ship.'],
   },
   community: {
     path: '/community',

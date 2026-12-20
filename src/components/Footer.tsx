@@ -39,6 +39,7 @@ export default function Footer() {
             <h5>Explore</h5>
             <Link href="/thinking">UXE Thinking</Link>
             <Link href="/breakdowns">Breakdowns</Link>
+            <Link href="/skills">Motion skills</Link>
             <Link href="/resources">Resource library</Link>
             <Link href="/community">Community</Link>
           </div>

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { getEntries } from '@/lib/content/loader';
 import { SITE_URL } from '@/lib/site';
+import { getSnippets } from '@/lib/skills';
 
-const SECTIONS = ['', '/explore', '/learning', '/roadmaps', '/thinking', '/breakdowns', '/community', '/resources'];
+const SECTIONS = ['', '/explore', '/learning', '/roadmaps', '/thinking', '/breakdowns', '/skills', '/community', '/resources'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const essays = getEntries('essays');
@@ -49,6 +50,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...reviews.map((e) => ({
       url: `${SITE_URL}/resources/${e.slug}`,
       lastModified: e.frontmatter.updated ?? e.frontmatter.date,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...getSnippets().map((s) => ({
+      url: `${SITE_URL}/skills/${s.id}`,
+      lastModified: s.added,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
