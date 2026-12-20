@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 110,
+  "count": 111,
   "snippets": [
     {
       "id": "accordion-reveal",
@@ -1093,6 +1093,56 @@
       "code": {
         "html": "<button class=\"ux-download-arrow\" type=\"button\" aria-label=\"Download report\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path class=\"ux-download-arrow-arrow\" d=\"M12 3v11M7 9.5l5 5 5-5\"/><path class=\"ux-download-arrow-tray\" d=\"M4 15v4h16v-4\"/><path class=\"ux-download-arrow-check\" pathLength=\"1\" d=\"M7 12.5l3.5 3.5L17 9\"/></svg></button>\n",
         "css": ".ux-download-arrow { --ux-dur: 2400ms; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 0; border-radius: 14px; background: #1f1f1f; cursor: pointer; }\n.ux-download-arrow svg { width: 26px; height: 26px; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.ux-download-arrow-arrow { animation: ux-download-arrow-drop var(--ux-dur) cubic-bezier(.6,0,.4,1) infinite; }\n.ux-download-arrow-tray { animation: ux-download-arrow-tray var(--ux-dur) ease-in-out infinite; }\n.ux-download-arrow-check { stroke: #5cf2b5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ux-download-arrow-check var(--ux-dur) ease-out infinite; }\n@keyframes ux-download-arrow-drop { 0%, 10% { transform: none; opacity: 1; } 40% { transform: translateY(14px); opacity: 0; } 41%, 85% { transform: translateY(-14px); opacity: 0; } 100% { transform: none; opacity: 1; } }\n@keyframes ux-download-arrow-tray { 0%, 35% { opacity: 1; } 45%, 80% { opacity: 0; } 90%, 100% { opacity: 1; } }\n@keyframes ux-download-arrow-check { 0%, 42% { stroke-dashoffset: 1; opacity: 1; } 58%, 78% { stroke-dashoffset: 0; opacity: 1; } 86%, 100% { stroke-dashoffset: 0; opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ux-download-arrow-arrow, .ux-download-arrow-tray, .ux-download-arrow-check { animation: none; } }\n"
+      }
+    },
+    {
+      "id": "drop-zone",
+      "name": "File drop zone",
+      "category": "feedback",
+      "summary": "Drag a file over and the zone lifts, tints and marches its dashed edge; the wrong file type turns it red and refuses; a drop pulses a ring and swaps the arrow for a check.",
+      "useWhen": "Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop.",
+      "avoidWhen": "Mobile-first screens, where nobody drags files; a plain file button is clearer there. Don't make it the only way in: keep the browse input.",
+      "trigger": "on-event",
+      "duration": "220ms",
+      "easing": "linear(0, .25, .62, .9, 1.04, 1.07, 1.04, 1.01, 1)",
+      "tags": [
+        "upload",
+        "drag-and-drop",
+        "file",
+        "dropzone",
+        "form"
+      ],
+      "usage": "Listen for the bubbling 'ux-drop-zone-files' event to get the accepted File objects. Set data-accept to the same value as the input's accept attribute. The edge is an SVG rect so the dashes can march with stroke-dashoffset instead of repainting a background.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-20",
+      "properties": [
+        ".3",
+        ".9",
+        "0",
+        "1)",
+        "1.3)",
+        "background-color",
+        "opacity",
+        "stroke",
+        "stroke-dashoffset",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 5994,
+      "code": {
+        "html": "<label class=\"ux-drop-zone\" data-accept=\"image/*\">\n  <svg class=\"ux-drop-zone-edge\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"100%\" height=\"100%\" rx=\"15\"/></svg>\n  <span class=\"ux-drop-zone-icon\" aria-hidden=\"true\">\n    <svg class=\"ux-drop-zone-up\" viewBox=\"0 0 24 24\"><path d=\"M12 16V5M7 10l5-5 5 5M5 19h14\"/></svg>\n    <svg class=\"ux-drop-zone-ok\" viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7\"/></svg>\n  </span>\n  <span class=\"ux-drop-zone-text\" aria-live=\"polite\">Drop images here or <u>browse</u></span>\n  <input type=\"file\" accept=\"image/*\" multiple>\n</label>\n",
+        "css": ".ux-drop-zone { --ux-dur: 220ms; --ux-c: #6a5cff; position: relative; display: grid; justify-items: center; gap: 10px; box-sizing: border-box; width: min(260px, 100%); padding: 28px 16px; border-radius: 16px; background: #fff; color: #5d5a68; font: 500 .9rem system-ui, sans-serif; text-align: center; cursor: pointer;\n  transition: transform var(--ux-dur) cubic-bezier(.2,0,0,1); transition-timing-function: linear(0, .25, .62, .9, 1.04, 1.07, 1.04, 1.01, 1); }\n.ux-drop-zone::before, .ux-drop-zone::after { content: \"\"; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 180ms; }\n.ux-drop-zone::before { background: color-mix(in srgb, var(--ux-c) 8%, transparent); box-shadow: 0 10px 28px color-mix(in srgb, var(--ux-c) 22%, transparent); }\n.ux-drop-zone::after { border: 2px solid var(--ux-c); }\n.ux-drop-zone-edge { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }\n.ux-drop-zone-edge rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: #c9c5d3; stroke-width: 1.5; stroke-dasharray: 7 6; transition: stroke 180ms; }\n.ux-drop-zone-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f1eff6; transition: background-color 180ms; }\n.ux-drop-zone-icon svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 160ms, transform 260ms cubic-bezier(.2,.9,.3,1.3); }\n.ux-drop-zone-ok { opacity: 0; transform: scale(.4) rotate(-45deg); }\n.ux-drop-zone u { color: var(--ux-c); }\n.ux-drop-zone input { position: absolute; width: 1px; height: 1px; opacity: 0; }\n.ux-drop-zone:has(input:focus-visible) { outline: 2px solid var(--ux-c); outline-offset: 3px; }\n.ux-drop-zone.is-over { transform: scale(1.03); color: var(--ux-c); }\n.ux-drop-zone.is-over::before { opacity: 1; }\n.ux-drop-zone.is-over .ux-drop-zone-edge rect { stroke: var(--ux-c); animation: ux-drop-zone-march 600ms linear infinite; }\n.ux-drop-zone.is-over .ux-drop-zone-up { animation: ux-drop-zone-bob 900ms ease-in-out infinite; }\n.ux-drop-zone.is-reject { --ux-c: #e5484d; color: #e5484d; }\n.ux-drop-zone.is-reject .ux-drop-zone-edge rect { stroke: var(--ux-c); }\n.ux-drop-zone.is-refused { animation: ux-drop-zone-shake 380ms cubic-bezier(.36,.07,.19,.97); }\n.ux-drop-zone.is-done { --ux-c: #2ebd85; color: #1f8f63; }\n.ux-drop-zone.is-done::after { animation: ux-drop-zone-ring 520ms cubic-bezier(.22,.61,.36,1); }\n.ux-drop-zone.is-done .ux-drop-zone-edge rect { stroke: var(--ux-c); stroke-dasharray: none; }\n.ux-drop-zone.is-done .ux-drop-zone-icon { background: #e3f6ee; }\n.ux-drop-zone.is-done .ux-drop-zone-up { opacity: 0; transform: scale(.4) rotate(45deg); }\n.ux-drop-zone.is-done .ux-drop-zone-ok { opacity: 1; transform: none; }\n@keyframes ux-drop-zone-march { to { stroke-dashoffset: -13; } }\n@keyframes ux-drop-zone-bob { 50% { transform: translateY(-3px); } }\n@keyframes ux-drop-zone-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }\n@keyframes ux-drop-zone-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-drop-zone, .ux-drop-zone-icon svg { transition-property: opacity, background-color, stroke; }\n  .ux-drop-zone.is-over, .ux-drop-zone-icon svg { transform: none !important; }\n  .ux-drop-zone, .ux-drop-zone *, .ux-drop-zone::after { animation: none !important; }\n  .ux-drop-zone.is-done::after { opacity: 1; }\n}\n",
+        "js": "// Counts dragenter/leave (children fire their own), checks data-accept, shows over/reject/done.\nfunction mount(root) {\n  const zone = root.matches('.ux-drop-zone') ? root : root.querySelector('.ux-drop-zone');\n  const text = zone.querySelector('.ux-drop-zone-text');\n  const input = zone.querySelector('input');\n  const idle = text.innerHTML;\n  const accept = (zone.dataset.accept || '').split(',').map((s) => s.trim()).filter(Boolean);\n  const ok = (type) => !accept.length || !type || accept.some((a) => a.endsWith('/*') ? type.startsWith(a.slice(0, -1)) : type === a);\n  let depth = 0, t;\n  const no = 'Only images can go here';\n  const set = (state, msg) => {\n    zone.classList.remove('is-over', 'is-reject', 'is-done', 'is-refused');\n    if (state) { void zone.offsetWidth; zone.classList.add(...state.split(' ')); }\n    text.innerHTML = msg || idle;\n  };\n  const types = (dt) => [...(dt.items || [])].filter((i) => i.kind === 'file').map((i) => i.type);\n  const onEnter = (e) => {\n    if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return;\n    e.preventDefault();\n    if (depth++) return;\n    clearTimeout(t);\n    types(e.dataTransfer).every(ok) ? set('is-over', 'Release to upload') : set('is-reject', no);\n  };\n  const onOver = (e) => { if (depth) { e.preventDefault(); e.dataTransfer.dropEffect = zone.classList.contains('is-reject') ? 'none' : 'copy'; } };\n  const onLeave = () => depth && !--depth && set();\n  const done = (files) => {\n    const good = files.filter((f) => ok(f.type));\n    if (!good.length) { set('is-reject is-refused', no); t = setTimeout(set, 1800); return; }\n    set('is-done', good.length === 1 ? '1 file added' : good.length + ' files added');\n    zone.dispatchEvent(new CustomEvent('ux-drop-zone-files', { bubbles: true, detail: good }));\n    t = setTimeout(set, 2400);\n  };\n  const onDrop = (e) => { if (!depth) return; e.preventDefault(); depth = 0; done([...e.dataTransfer.files]); };\n  const onChange = () => { if (input.files.length) done([...input.files]); input.value = ''; };\n  const evs = [['dragenter', onEnter], ['dragover', onOver], ['dragleave', onLeave], ['drop', onDrop]];\n  evs.forEach(([n, f]) => zone.addEventListener(n, f));\n  input.addEventListener('change', onChange);\n  return () => { clearTimeout(t); evs.forEach(([n, f]) => zone.removeEventListener(n, f)); input.removeEventListener('change', onChange); };\n}\n"
       }
     },
     {
