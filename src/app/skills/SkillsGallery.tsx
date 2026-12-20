@@ -90,7 +90,7 @@ export function SkillsGallery({ items }: { items: GalleryItem[] }) {
                   <span className="eyebrow">{CATEGORY_LABELS[i.category]}{i.isNew && <span className="sk-new">new</span>}</span>
                   <span className="mono dim sk-tile-dur">{i.duration}</span>
                 </span>
-                <span className="sk-tile-name">{i.name}</span>
+                <h3 className="sk-tile-name">{i.name}</h3>
                 <span className="sk-tile-sum dim">{i.summary}</span>
                 <span className="sk-tile-cta mono">Code &amp; usage <span className="arr"><Icon name="arrow" size={12} /></span></span>
               </Link>

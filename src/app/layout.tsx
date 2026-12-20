@@ -66,7 +66,7 @@ const jsonLd = {
       logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-mark-512.png`, width: 512, height: 512 },
       sameAs: ["https://github.com/sidhanshumonga/uxe.fyi"],
     },
-    { "@type": "WebSite", name: "uxe.fyi", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "uxe.fyi", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
   ],
 };
 

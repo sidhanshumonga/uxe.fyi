@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified:
         p === '/thinking' ? latest(essays.map((e) => e.frontmatter.updated ?? e.frontmatter.date))
         : p === '/breakdowns' ? latest(breakdowns.map((e) => e.frontmatter.updated ?? e.frontmatter.date))
+        : p === '/skills' ? latest(getSnippets().map((s) => s.added))
         : undefined,
     })),
     ...essays.map((e) => ({
