@@ -47,7 +47,7 @@ If two or more of those landed, **this project is for you.** UX Engineering is t
 |---|---|---|---|
 | 🔭 | [**Explore**](https://uxe.fyi/explore) | What UX Engineering is, how it differs from frontend, design and product engineering, and a day in the life | ✅ live |
 | 🧪 | [**Breakdowns**](https://uxe.fyi/breakdowns) | Real interactions taken apart, with **live demos you can play with**: optimistic UI, skeletons vs spinners, fuzzy search, easing curves, form choreography, empty states, undo, hover intent, rubber-band edges, autosave | ✅ 10 live with write-ups · 22 queued |
-| 🎞️ | [**Skills**](https://uxe.fyi/skills) | Production-tested micro-interactions for AI coding agents, playing live, from the [uxe-skills](https://github.com/sidhanshumonga/uxe-skills) Claude Code plugin and Agent Skill. Synced with `npm run skills:sync` | ✅ 29 live · new ones curated daily |
+| 🎞️ | [**Skills**](https://uxe.fyi/skills) | 110 linted, performance-measured micro-interactions for AI coding agents, playing live, from the [uxe-skills](https://github.com/sidhanshumonga/uxe-skills) Claude Code plugin and Agent Skill. Synced with `npm run skills:sync` | ✅ 110 live · new ones curated daily |
 | 📚 | [**Learning**](https://uxe.fyi/learning) | A handbook of short, finishable lessons across foundations, engineering and experience design | ✅ All 27 published, with practice exercises |
 | 🗺️ | [**Roadmaps**](https://uxe.fyi/roadmaps) | Ten paths into the role, each a timeline of phases with steps you can tick off and the lessons for each | ✅ 5 full guides · 5 outlines waiting for real stories |
 | 💭 | [**Thinking**](https://uxe.fyi/thinking) | Short, opinionated essays: *invisible friction*, *emotional latency*, *undo as a feeling* | ✅ 3 published · 11 on the wishlist |
