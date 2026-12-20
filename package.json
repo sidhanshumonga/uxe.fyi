@@ -2,7 +2,7 @@
   "name": "uxe.fyi",
   "version": "0.1.0",
   "private": true,
-  "description": "The open-source home for UX Engineering \u2014 a living handbook, a career bridge, and a community.",
+  "description": "The open-source home for UX Engineering — a living handbook, a career bridge, and a community.",
   "homepage": "https://uxe.fyi",
   "repository": {
     "type": "git",
@@ -14,7 +14,7 @@
   "license": "MIT AND CC-BY-SA-4.0",
   "author": "Sidhanshu Monga (https://github.com/sidhanshumonga)",
   "engines": {
-    "node": ">=20.9.0"
+    "node": "22.x"
   },
   "scripts": {
     "predev": "npm run content:registry --silent",
@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
-    "next": "16.4.2",
+    "next": "^16.4.6",
     "next-mdx-remote": "^6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -46,7 +46,7 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "^16.4.6",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.0.5"
