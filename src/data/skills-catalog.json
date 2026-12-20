@@ -1,0 +1,1210 @@
+{
+  "version": 1,
+  "generated": "scripts/build.mjs",
+  "count": 29,
+  "snippets": [
+    {
+      "id": "ai-read-sweep",
+      "name": "AI reading sweep",
+      "category": "loading",
+      "summary": "A soft light band sweeps across content while an AI reads or analyses it.",
+      "useWhen": "'Analysing your video', 'Reading document', any wait where the content itself is the subject.",
+      "avoidWhen": "Generic page loads. Use a skeleton there.",
+      "trigger": "loop",
+      "duration": "1800ms",
+      "easing": "cubic-bezier(.4,0,.2,1)",
+      "tags": [
+        "ai",
+        "analysing",
+        "scan",
+        "processing"
+      ],
+      "credit": [
+        {
+          "project": "colecta-web"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 932,
+      "code": {
+        "html": "<div class=\"ux-ai-read-sweep\" role=\"status\" aria-label=\"Analysing\">\n  <p>Hook lands in 1.2s. Retention dips at the cut to b-roll…</p>\n</div>\n",
+        "css": ".ux-ai-read-sweep {\n  --ux-dur: 1800ms;\n  position: relative;\n  overflow: hidden;\n  max-width: 320px;\n  padding: 16px 18px;\n  border-radius: 14px;\n  background: #16161a;\n  color: #cfcfd6;\n  font: 500 .95rem/1.5 system-ui, sans-serif;\n  isolation: isolate;\n}\n.ux-ai-read-sweep p { margin: 0; }\n.ux-ai-read-sweep::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(100deg, transparent 30%, rgba(160,140,255,.35) 50%, transparent 70%);\n  transform: translate3d(-130%, 0, 0);\n  animation: ux-ai-read-sweep var(--ux-dur) cubic-bezier(.4,0,.2,1) infinite;\n  pointer-events: none;\n}\n@keyframes ux-ai-read-sweep {\n  0%   { opacity: 0; transform: translate3d(-130%, 0, 0); }\n  12%  { opacity: 1; }\n  88%  { opacity: 1; }\n  100% { opacity: 0; transform: translate3d(130%, 0, 0); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-ai-read-sweep::after { animation: none; opacity: .35; transform: none; }\n}\n"
+      }
+    },
+    {
+      "id": "bottom-sheet",
+      "name": "Spring bottom sheet",
+      "category": "surface",
+      "summary": "An iOS-feel sheet that springs up over a fading scrim. The spring is a sampled CSS linear() curve, no JS physics.",
+      "useWhen": "Mobile pickers, filters, quick actions, share sheets.",
+      "avoidWhen": "Long forms. Those deserve a full page.",
+      "trigger": "on-event",
+      "duration": "500ms",
+      "easing": "spring(stiffness 300, damping 30) as linear(0, 0.053, 0.1…",
+      "tags": [
+        "sheet",
+        "modal",
+        "mobile",
+        "ios",
+        "spring",
+        "drawer"
+      ],
+      "usage": "Opening uses the spring; closing uses a quicker ease-in, which is how native sheets feel.",
+      "credit": [
+        {
+          "project": "wedding-planner"
+        },
+        {
+          "project": "cah-game"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "0",
+        "0.053",
+        "0.172",
+        "0.315",
+        "0.457",
+        "0.585",
+        "0.693",
+        "0.781",
+        "0.849",
+        "0.899",
+        "0.936",
+        "0.962",
+        "0.979",
+        "0.991",
+        "0.998",
+        "1",
+        "1)",
+        "1.002",
+        "1.003",
+        "1.004",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2201,
+      "code": {
+        "html": "<div class=\"ux-bottom-sheet\">\n  <button type=\"button\" class=\"ux-bottom-sheet-open\">Open sheet</button>\n  <div class=\"ux-bottom-sheet-scrim\"></div>\n  <div class=\"ux-bottom-sheet-panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Share\">\n    <span class=\"ux-bottom-sheet-grip\"></span>\n    <p>Share this plan</p>\n  </div>\n</div>\n",
+        "css": ".ux-bottom-sheet {\n  --ux-dur: 500ms;\n  position: relative;\n  width: 300px;\n  height: 260px;\n  overflow: hidden;\n  border-radius: 18px;\n  background: #f3f1f7;\n  font: 600 1rem system-ui, sans-serif;\n}\n.ux-bottom-sheet-open { margin: 18px; padding: .6em 1em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: inherit; }\n.ux-bottom-sheet-scrim {\n  position: absolute;\n  inset: 0;\n  background: rgba(0,0,0,.4);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 200ms ease;\n}\n.ux-bottom-sheet-panel {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 62%;\n  padding: 10px 20px;\n  border-radius: 18px 18px 0 0;\n  background: #fff;\n  transform: translateY(100%);\n  transition: transform calc(var(--ux-dur) * .6) cubic-bezier(.4,0,1,1);\n}\n.ux-bottom-sheet-grip { display: block; width: 36px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6d3dc; }\n.ux-bottom-sheet.is-open .ux-bottom-sheet-scrim { opacity: 1; pointer-events: auto; }\n.ux-bottom-sheet.is-open .ux-bottom-sheet-panel {\n  transform: translateY(0);\n  transition: transform var(--ux-dur) linear(0, 0.053, 0.172, 0.315, 0.457, 0.585, 0.693, 0.781, 0.849, 0.899, 0.936, 0.962, 0.979, 0.991, 0.998, 1.002, 1.004, 1.004, 1.003, 1.002, 1);\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-bottom-sheet-panel, .ux-bottom-sheet.is-open .ux-bottom-sheet-panel { transition: opacity 150ms ease; }\n}\n",
+        "js": "// Open on the button, close on scrim tap or Escape. Focus moves into the sheet and back.\nfunction mount(root) {\n  const el = root.querySelector('.ux-bottom-sheet');\n  const opener = el.querySelector('.ux-bottom-sheet-open');\n  const panel = el.querySelector('.ux-bottom-sheet-panel');\n  panel.tabIndex = -1;\n  const open = () => { el.classList.add('is-open'); panel.focus(); };\n  const close = () => { el.classList.remove('is-open'); opener.focus(); };\n  const onKey = (e) => { if (e.key === 'Escape' && el.classList.contains('is-open')) close(); };\n  opener.addEventListener('click', open);\n  el.querySelector('.ux-bottom-sheet-scrim').addEventListener('click', close);\n  document.addEventListener('keydown', onKey);\n  return () => document.removeEventListener('keydown', onKey);\n}\n"
+      }
+    },
+    {
+      "id": "breathing-halo",
+      "name": "Breathing halo",
+      "category": "ambient",
+      "summary": "A soft glow that slowly breathes. The blur is static; only transform and opacity move.",
+      "useWhen": "Calm or meditative screens, focus timers, hero backdrops.",
+      "avoidWhen": "Behind dense text, where it competes with reading.",
+      "trigger": "loop",
+      "duration": "6000ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "calm",
+        "glow",
+        "background",
+        "meditation",
+        "focus"
+      ],
+      "credit": [
+        {
+          "project": "calm-world"
+        },
+        {
+          "project": "blank-slate"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 761,
+      "code": {
+        "html": "<div class=\"ux-breathing-halo\"><span class=\"ux-breathing-halo-glow\"></span><span class=\"ux-breathing-halo-label\">Breathe</span></div>\n",
+        "css": ".ux-breathing-halo {\n  --ux-dur: 6000ms;\n  position: relative;\n  display: grid;\n  place-items: center;\n  width: 240px;\n  height: 200px;\n  font: italic 500 1.2rem Georgia, serif;\n  color: #3b2f5c;\n}\n.ux-breathing-halo-glow {\n  position: absolute;\n  width: 160px;\n  height: 160px;\n  border-radius: 50%;\n  background: radial-gradient(circle, rgba(167,139,250,.9), rgba(167,139,250,0) 70%);\n  filter: blur(8px);\n  opacity: .5;\n  animation: ux-breathing-halo var(--ux-dur) ease-in-out infinite;\n}\n.ux-breathing-halo-label { position: relative; }\n@keyframes ux-breathing-halo {\n  0%, 100% { opacity: .5; transform: scale(1); }\n  50% { opacity: .8; transform: scale(1.12); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-breathing-halo-glow { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "card-deal",
+      "name": "Card deal",
+      "category": "playful",
+      "summary": "Cards fly up into a fanned hand, each with its own rotation, one after another.",
+      "useWhen": "Card games, onboarding choices, 'pick one' moments.",
+      "avoidWhen": "Lists of real content.",
+      "trigger": "on-mount",
+      "duration": "520ms",
+      "easing": "cubic-bezier(.2,.9,.3,1.1)",
+      "tags": [
+        "cards",
+        "game",
+        "fan",
+        "stagger"
+      ],
+      "usage": "Only the 'from' keyframe is declared, so each card animates to its own resting transform.",
+      "credit": [
+        {
+          "project": "cah-game"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 776,
+      "code": {
+        "html": "<div class=\"ux-card-deal\">\n  <span style=\"--i:0;--rot:-16deg;--x:-96px\">A</span>\n  <span style=\"--i:1;--rot:-8deg;--x:-48px\">K</span>\n  <span style=\"--i:2;--rot:0deg;--x:0px\">Q</span>\n  <span style=\"--i:3;--rot:8deg;--x:48px\">J</span>\n  <span style=\"--i:4;--rot:16deg;--x:96px\">10</span>\n</div>\n",
+        "css": ".ux-card-deal {\n  --ux-dur: 520ms;\n  position: relative;\n  width: 300px;\n  height: 170px;\n}\n.ux-card-deal > * {\n  position: absolute;\n  left: calc(50% - 38px);\n  bottom: 0;\n  display: grid;\n  place-items: center;\n  width: 76px;\n  height: 108px;\n  border-radius: 10px;\n  background: #fff;\n  box-shadow: 0 2px 10px rgba(0,0,0,.18);\n  font: 800 1.4rem system-ui, sans-serif;\n  transform-origin: 50% 120%;\n  transform: translateX(var(--x)) rotate(var(--rot));\n  animation: ux-card-deal var(--ux-dur) cubic-bezier(.2,.9,.3,1.1) both;\n  animation-delay: calc(var(--i) * 90ms);\n}\n@keyframes ux-card-deal {\n  from { opacity: 0; transform: translateX(0) translateY(190px) rotate(0deg) scale(.7); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-card-deal > * { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "confetti-burst",
+      "name": "Confetti burst",
+      "category": "feedback",
+      "summary": "A one-shot canvas confetti burst. One canvas, no DOM nodes per particle.",
+      "useWhen": "Milestones: first project shipped, payment done, level complete.",
+      "avoidWhen": "Anything that happens more than once a session.",
+      "trigger": "on-event",
+      "duration": "1600ms",
+      "easing": "gravity",
+      "tags": [
+        "celebrate",
+        "success",
+        "milestone",
+        "canvas"
+      ],
+      "usage": "Call mount(container) at the moment of success. It removes its own canvas when done.",
+      "credit": [
+        {
+          "project": "blank-slate"
+        },
+        {
+          "project": "ai-apps-store"
+        },
+        {
+          "project": "cah-game"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2051,
+      "code": {
+        "html": "<div class=\"ux-confetti-burst\"><strong>You shipped it</strong></div>\n",
+        "css": ".ux-confetti-burst {\n  position: relative;\n  display: grid;\n  place-items: center;\n  min-height: 160px;\n  font: 700 1.25rem system-ui, sans-serif;\n}\n.ux-confetti-burst canvas {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-confetti-burst canvas { display: none; }\n}\n",
+        "js": "// mount(root) fires one burst and returns a cleanup function.\n// root can be the .ux-confetti-burst element or any ancestor of it.\nfunction mount(root) {\n  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};\n  root = root.matches('.ux-confetti-burst') ? root : root.querySelector('.ux-confetti-burst') || root;\n  const canvas = document.createElement('canvas');\n  root.appendChild(canvas);\n  const dpr = Math.min(devicePixelRatio || 1, 2);\n  const { width, height } = root.getBoundingClientRect();\n  canvas.width = width * dpr;\n  canvas.height = height * dpr;\n  const ctx = canvas.getContext('2d');\n  ctx.scale(dpr, dpr);\n  const colors = ['#FF4D2E', '#FFD23F', '#3DDC84', '#6FD3FF', '#F4538A', '#2EBD85'];\n  const parts = Array.from({ length: 90 }, () => ({\n    x: width / 2, y: height / 2,\n    vx: (Math.random() - 0.5) * 9, vy: Math.random() * -9 - 3,\n    s: Math.random() * 6 + 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,\n    c: colors[(Math.random() * colors.length) | 0],\n  }));\n  const start = performance.now();\n  let raf = 0;\n  const frame = (now) => {\n    const t = (now - start) / 1600;\n    ctx.clearRect(0, 0, width, height);\n    for (const p of parts) {\n      p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;\n      ctx.save();\n      ctx.globalAlpha = Math.max(0, 1 - t);\n      ctx.translate(p.x, p.y);\n      ctx.rotate(p.r);\n      ctx.fillStyle = p.c;\n      ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);\n      ctx.restore();\n    }\n    if (t < 1) raf = requestAnimationFrame(frame); else canvas.remove();\n  };\n  raf = requestAnimationFrame(frame);\n  return () => { cancelAnimationFrame(raf); canvas.remove(); };\n}\n"
+      }
+    },
+    {
+      "id": "count-up",
+      "name": "Eased count-up",
+      "category": "loading",
+      "summary": "Numbers count up with an ease-out curve and tabular digits, so nothing jitters.",
+      "useWhen": "Dashboard stats, results reveals, 'you saved ₹4,200'.",
+      "avoidWhen": "Values the user needs to read instantly, like prices at checkout.",
+      "trigger": "in-view",
+      "duration": "1000ms",
+      "easing": "easeOutCubic",
+      "tags": [
+        "number",
+        "stat",
+        "dashboard",
+        "counter"
+      ],
+      "credit": [
+        {
+          "project": "hum"
+        },
+        {
+          "project": "colecta-web"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": false,
+        "zeroJs": false
+      },
+      "bytes": 1058,
+      "code": {
+        "html": "<p class=\"ux-count-up\"><span data-ux-count-to=\"12480\">12,480</span> views</p>\n",
+        "css": ".ux-count-up {\n  font: 700 2rem system-ui, sans-serif;\n  font-variant-numeric: tabular-nums;\n  margin: 0;\n}\n",
+        "js": "// Animates every [data-ux-count-to] inside root. The final number is in the HTML already,\n// so screen readers, no-JS and reduced-motion users get the real value.\nfunction mount(root, { duration = 1000, locale } = {}) {\n  const els = root.querySelectorAll('[data-ux-count-to]');\n  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;\n  const fmt = new Intl.NumberFormat(locale);\n  const rafs = [];\n  els.forEach((el) => {\n    const to = Number(el.dataset.uxCountTo);\n    if (reduce || !Number.isFinite(to)) return;\n    el.setAttribute('aria-label', fmt.format(to));\n    const start = performance.now();\n    const tick = (now) => {\n      const p = Math.min((now - start) / duration, 1);\n      el.textContent = fmt.format(Math.round(to * (1 - Math.pow(1 - p, 3))));\n      if (p < 1) rafs.push(requestAnimationFrame(tick));\n    };\n    rafs.push(requestAnimationFrame(tick));\n  });\n  return () => rafs.forEach(cancelAnimationFrame);\n}\n"
+      }
+    },
+    {
+      "id": "envelope-open",
+      "name": "Envelope open",
+      "category": "playful",
+      "summary": "A 3D flap swings open (with a mid-flight z-index swap), then the letter rises out.",
+      "useWhen": "Digital invites, gift reveals, 'you've got mail' moments.",
+      "avoidWhen": "Anything opened often, like an inbox.",
+      "trigger": "on-mount",
+      "duration": "1300ms",
+      "easing": "cubic-bezier(.4,0,.2,1)",
+      "tags": [
+        "3d",
+        "gift",
+        "invite",
+        "reveal",
+        "envelope"
+      ],
+      "usage": "The z-index swap at 50% lets the flap pass behind the letter on its way down. It is discrete, so it costs nothing.",
+      "credit": [
+        {
+          "project": "shagun"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform",
+        "z-index"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1535,
+      "code": {
+        "html": "<div class=\"ux-envelope-open\" role=\"img\" aria-label=\"Envelope opening\">\n  <span class=\"ux-envelope-open-back\"></span>\n  <span class=\"ux-envelope-open-letter\">You are invited</span>\n  <span class=\"ux-envelope-open-front\"></span>\n  <span class=\"ux-envelope-open-flap\"></span>\n</div>\n",
+        "css": ".ux-envelope-open {\n  --ux-dur: 700ms;\n  position: relative;\n  width: 220px;\n  height: 140px;\n  margin-top: 70px;\n  perspective: 800px;\n}\n.ux-envelope-open > * { position: absolute; }\n.ux-envelope-open-back { inset: 0; border-radius: 6px; background: #c49a62; }\n.ux-envelope-open-letter {\n  left: 14px;\n  right: 14px;\n  bottom: 8px;\n  height: 120px;\n  display: grid;\n  place-items: center;\n  border-radius: 4px;\n  background: #fffaf0;\n  color: #7a5a2b;\n  font: italic 600 1rem Georgia, serif;\n  z-index: 2;\n  animation: ux-envelope-open-letter 600ms cubic-bezier(.2,.8,.2,1) calc(var(--ux-dur) * 1.05) both;\n}\n.ux-envelope-open-front {\n  inset: 0;\n  z-index: 3;\n  border-radius: 6px;\n  background: #dcb37a;\n  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);\n}\n.ux-envelope-open-flap {\n  left: 0;\n  right: 0;\n  top: 0;\n  height: 62%;\n  z-index: 4;\n  background: #e6c38e;\n  clip-path: polygon(0 0, 100% 0, 50% 100%);\n  transform-origin: 50% 0;\n  animation: ux-envelope-open-flap var(--ux-dur) cubic-bezier(.4,0,.2,1) both;\n}\n@keyframes ux-envelope-open-flap {\n  0%   { transform: rotateX(0deg); z-index: 4; }\n  49%  { z-index: 4; }\n  50%  { z-index: 1; }\n  100% { transform: rotateX(178deg); z-index: 1; }\n}\n@keyframes ux-envelope-open-letter { from { transform: translateY(0); } to { transform: translateY(-52%); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-envelope-open-flap { animation: none; transform: rotateX(178deg); z-index: 1; }\n  .ux-envelope-open-letter { animation: none; transform: translateY(-52%); }\n}\n"
+      }
+    },
+    {
+      "id": "error-shake",
+      "name": "Error shake",
+      "category": "feedback",
+      "summary": "A short horizontal shake that says 'no' without a dialog.",
+      "useWhen": "Wrong PIN, invalid field on submit, rejected drop target.",
+      "avoidWhen": "Errors the user cannot fix right there. Pair with a visible message, never alone.",
+      "trigger": "on-event",
+      "duration": "420ms",
+      "easing": "cubic-bezier(.36,.07,.19,.97)",
+      "tags": [
+        "error",
+        "invalid",
+        "form",
+        "pin"
+      ],
+      "usage": "Replay with el.classList.remove('ux-error-shake'); requestAnimationFrame(() => el.classList.add('ux-error-shake')). Always show the message too.",
+      "credit": [
+        {
+          "project": "cah-game"
+        },
+        {
+          "project": "calm-world"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 638,
+      "code": {
+        "html": "<input class=\"ux-error-shake\" aria-invalid=\"true\" aria-describedby=\"pin-err\" value=\"1234\" />\n<p id=\"pin-err\" class=\"ux-error-shake-msg\">That PIN is not right</p>\n",
+        "css": ".ux-error-shake {\n  --ux-dur: 420ms;\n  font: 500 1rem system-ui, sans-serif;\n  padding: .6em .8em;\n  border: 2px solid #e5484d;\n  border-radius: 10px;\n  outline: none;\n  animation: ux-error-shake var(--ux-dur) cubic-bezier(.36,.07,.19,.97) both;\n}\n.ux-error-shake-msg { margin: .5em 0 0; color: #e5484d; font: 500 .85rem system-ui, sans-serif; }\n@keyframes ux-error-shake {\n  10%, 90% { transform: translateX(-1px); }\n  20%, 80% { transform: translateX(2px); }\n  30%, 50%, 70% { transform: translateX(-4px); }\n  40%, 60% { transform: translateX(4px); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-error-shake { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "flow-meter",
+      "name": "Flowing usage meter",
+      "category": "loading",
+      "summary": "A progress or usage bar with stripes that flow, so it feels live rather than static.",
+      "useWhen": "Usage meters, uploads with unknown speed, 'syncing' bars.",
+      "avoidWhen": "Finished states. Stop the flow when the bar is full.",
+      "trigger": "loop",
+      "duration": "1200ms",
+      "easing": "linear",
+      "tags": [
+        "progress",
+        "usage",
+        "billing",
+        "upload"
+      ],
+      "usage": "The stripes move with transform, and the shift distance equals one stripe period (16px ÷ sin 45°), so the loop is seamless.",
+      "credit": [
+        {
+          "project": "hum"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 789,
+      "code": {
+        "html": "<div class=\"ux-flow-meter\" role=\"progressbar\" aria-valuenow=\"62\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--value: 62%\">\n  <span class=\"ux-flow-meter-fill\"></span>\n</div>\n",
+        "css": ".ux-flow-meter {\n  --ux-dur: 1200ms;\n  width: 280px;\n  height: 10px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: #e9e6ef;\n}\n.ux-flow-meter-fill {\n  display: block;\n  position: relative;\n  overflow: hidden;\n  width: var(--value, 50%);\n  height: 100%;\n  border-radius: inherit;\n  background: #7c5cff;\n}\n.ux-flow-meter-fill::after {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  width: 200%;\n  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px);\n  animation: ux-flow-meter var(--ux-dur) linear infinite;\n}\n@keyframes ux-flow-meter { from { transform: translateX(-22.627px); } to { transform: translateX(0); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-flow-meter-fill::after { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "glitch-text",
+      "name": "Glitch text",
+      "category": "ambient",
+      "summary": "Two offset colour copies jitter behind a heading. Retro, hacker, arcade.",
+      "useWhen": "Game titles, 404 pages, cyberpunk-styled heroes.",
+      "avoidWhen": "Body text, or anything for readers with vestibular sensitivity (it switches off under reduced motion).",
+      "trigger": "loop",
+      "duration": "2400ms",
+      "easing": "steps(1)",
+      "tags": [
+        "retro",
+        "glitch",
+        "game",
+        "404",
+        "cyberpunk"
+      ],
+      "usage": "Mostly still, with short bursts. That keeps it readable and less tiring than constant jitter.",
+      "credit": [
+        {
+          "project": "raigbait"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1182,
+      "code": {
+        "html": "<h2 class=\"ux-glitch-text\" data-text=\"GAME OVER\">GAME OVER</h2>\n",
+        "css": ".ux-glitch-text {\n  --ux-dur: 2400ms;\n  position: relative;\n  margin: 0;\n  padding: .35em .5em;\n  border-radius: 10px;\n  background: #0b0b0a;\n  color: #f2f2f2;\n  font: 900 2.4rem/1 ui-monospace, monospace;\n  letter-spacing: .04em;\n}\n.ux-glitch-text::before, .ux-glitch-text::after {\n  content: attr(data-text);\n  position: absolute;\n  inset: 0;\n  padding: inherit;\n  pointer-events: none;\n}\n.ux-glitch-text::before { color: #ff2e88; clip-path: inset(0 0 55% 0); animation: ux-glitch-text-a var(--ux-dur) steps(1) infinite; }\n.ux-glitch-text::after  { color: #2ee6ff; clip-path: inset(50% 0 0 0); animation: ux-glitch-text-b var(--ux-dur) steps(1) infinite; }\n@keyframes ux-glitch-text-a {\n  0%, 86%, 100% { transform: none; }\n  88% { transform: translate(-3px, 1px); }\n  92% { transform: translate(2px, -1px); }\n  96% { transform: translate(-1px, 0); }\n}\n@keyframes ux-glitch-text-b {\n  0%, 84%, 100% { transform: none; }\n  87% { transform: translate(3px, -1px); }\n  91% { transform: translate(-2px, 1px); }\n  95% { transform: translate(1px, 1px); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-glitch-text::before, .ux-glitch-text::after { animation: none; display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "highlighter-wipe",
+      "name": "Highlighter wipe",
+      "category": "entrance",
+      "summary": "A marker stroke sweeps behind a phrase, left to right, like someone highlighting it.",
+      "useWhen": "The one phrase in a hero or result that matters most.",
+      "avoidWhen": "Body copy. More than one per view cancels the effect.",
+      "trigger": "in-view",
+      "duration": "700ms",
+      "easing": "cubic-bezier(.65,0,.35,1)",
+      "tags": [
+        "text",
+        "hero",
+        "emphasis",
+        "marketing"
+      ],
+      "usage": "Pair with stagger-reveal's observer to start it when scrolled into view. The original used clip-path; this version uses scaleX so it stays on the compositor.",
+      "credit": [
+        {
+          "project": "colecta-web"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 726,
+      "code": {
+        "html": "<p class=\"ux-highlighter-wipe-p\">Your hook is <span class=\"ux-highlighter-wipe\">losing people at 1.4s</span>.</p>\n",
+        "css": ".ux-highlighter-wipe-p { font: 700 1.6rem/1.3 system-ui, sans-serif; margin: 0; max-width: 18ch; }\n.ux-highlighter-wipe {\n  --ux-dur: 700ms;\n  position: relative;\n  isolation: isolate;\n  white-space: nowrap;\n}\n.ux-highlighter-wipe::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  left: -.08em;\n  right: -.08em;\n  bottom: .06em;\n  height: .55em;\n  border-radius: .12em;\n  background: #ffe15a;\n  transform: scaleX(0);\n  transform-origin: 0 50%;\n  animation: ux-highlighter-wipe var(--ux-dur) cubic-bezier(.65,0,.35,1) 200ms forwards;\n}\n@keyframes ux-highlighter-wipe { to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-highlighter-wipe::before { animation: none; transform: none; }\n}\n"
+      }
+    },
+    {
+      "id": "ken-burns",
+      "name": "Ken Burns photo",
+      "category": "entrance",
+      "summary": "A slow cinematic zoom and drift on a still image.",
+      "useWhen": "Hero photos, invitations, story covers.",
+      "avoidWhen": "Product photos people inspect, or text-heavy images.",
+      "trigger": "loop",
+      "duration": "16000ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "photo",
+        "hero",
+        "cinematic",
+        "image"
+      ],
+      "usage": "Put the transform on the <img> or the wrapper inside the overflow:hidden frame, never on the frame itself.",
+      "credit": [
+        {
+          "project": "wedding-planner"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 664,
+      "code": {
+        "html": "<div class=\"ux-ken-burns\">\n  <div class=\"ux-ken-burns-img\" role=\"img\" aria-label=\"Sunset over the hills\"></div>\n</div>\n",
+        "css": ".ux-ken-burns {\n  --ux-dur: 16000ms;\n  width: 320px;\n  aspect-ratio: 16 / 10;\n  overflow: hidden;\n  border-radius: 16px;\n}\n.ux-ken-burns-img {\n  width: 100%;\n  height: 100%;\n  background: radial-gradient(circle at 70% 35%, #ffd27a 0 9%, transparent 10%),\n              linear-gradient(180deg, #ff9a62 0%, #e2557b 45%, #5b3a7a 46%, #2d2148 100%);\n  background-size: cover;\n  animation: ux-ken-burns var(--ux-dur) ease-in-out infinite alternate;\n}\n@keyframes ux-ken-burns {\n  from { transform: scale(1) translate(0, 0); }\n  to   { transform: scale(1.12) translate(-2%, -1.5%); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-ken-burns-img { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "live-sonar",
+      "name": "Live presence sonar",
+      "category": "ambient",
+      "summary": "A dot with two expanding rings: something is live right now.",
+      "useWhen": "'Live' badges, online presence, recording indicators.",
+      "avoidWhen": "More than one or two per screen. Many pulses read as alarm.",
+      "trigger": "loop",
+      "duration": "2000ms",
+      "easing": "cubic-bezier(0,0,.2,1)",
+      "tags": [
+        "live",
+        "presence",
+        "online",
+        "recording",
+        "pulse"
+      ],
+      "credit": [
+        {
+          "project": "wavelength"
+        },
+        {
+          "project": "hum"
+        },
+        {
+          "project": "uxe.fyi",
+          "url": "https://uxe.fyi"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 860,
+      "code": {
+        "html": "<span class=\"ux-live-sonar\"><span class=\"ux-live-sonar-dot\"></span>Live</span>\n",
+        "css": ".ux-live-sonar {\n  --ux-dur: 2000ms;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  font: 700 .85rem system-ui, sans-serif;\n  letter-spacing: .06em;\n  text-transform: uppercase;\n}\n.ux-live-sonar-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #2ebd85; }\n.ux-live-sonar-dot::before, .ux-live-sonar-dot::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: 50%;\n  background: #2ebd85;\n  animation: ux-live-sonar var(--ux-dur) cubic-bezier(0,0,.2,1) infinite;\n}\n.ux-live-sonar-dot::after { animation-delay: calc(var(--ux-dur) / 2); }\n@keyframes ux-live-sonar {\n  from { opacity: .6; transform: scale(1); }\n  to   { opacity: 0; transform: scale(3.2); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-live-sonar-dot::before, .ux-live-sonar-dot::after { animation: none; display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "logo-settle",
+      "name": "Logo settle loop",
+      "category": "entrance",
+      "summary": "The mark's accent glides into place, holds, and loops. Brand-flavoured instead of a spinner.",
+      "useWhen": "Splash screens, brand loaders, 'connecting' states.",
+      "avoidWhen": "Anywhere a real progress indicator is possible.",
+      "trigger": "loop",
+      "duration": "2400ms",
+      "easing": "cubic-bezier(.22,.61,.36,1)",
+      "tags": [
+        "logo",
+        "brand",
+        "splash",
+        "loader"
+      ],
+      "credit": [
+        {
+          "project": "mindra"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 774,
+      "code": {
+        "html": "<span class=\"ux-logo-settle\" role=\"img\" aria-label=\"Loading\">\n  <span class=\"ux-logo-settle-base\"></span>\n  <span class=\"ux-logo-settle-dot\"></span>\n</span>\n",
+        "css": ".ux-logo-settle {\n  --ux-dur: 2400ms;\n  position: relative;\n  display: inline-block;\n  width: 56px;\n  height: 56px;\n}\n.ux-logo-settle-base { position: absolute; inset: 8px; border-radius: 14px; background: #16140f; }\n.ux-logo-settle-dot {\n  position: absolute;\n  right: 4px;\n  top: 4px;\n  width: 18px;\n  height: 18px;\n  border-radius: 50%;\n  background: #ff3d88;\n  animation: ux-logo-settle var(--ux-dur) cubic-bezier(.22,.61,.36,1) infinite;\n}\n@keyframes ux-logo-settle {\n  0%   { transform: translate(9px, -4px) scale(.6); opacity: 0; }\n  18%  { transform: none; opacity: 1; }\n  82%  { transform: none; opacity: 1; }\n  100% { transform: translate(9px, -4px) scale(.6); opacity: 0; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-logo-settle-dot { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "marquee",
+      "name": "Seamless marquee",
+      "category": "ambient",
+      "summary": "An endless strip of logos or headlines. Duplicated track, translateX -50%, pauses on hover.",
+      "useWhen": "Logo walls, tickers, testimonial strips.",
+      "avoidWhen": "Anything users need to read or click reliably.",
+      "trigger": "loop",
+      "duration": "18000ms",
+      "easing": "linear",
+      "tags": [
+        "ticker",
+        "logos",
+        "strip",
+        "scroll"
+      ],
+      "usage": "The second half of the track must be an exact copy, marked aria-hidden.",
+      "credit": [
+        {
+          "project": "hum"
+        },
+        {
+          "project": "mindra"
+        },
+        {
+          "project": "raigbait"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 731,
+      "code": {
+        "html": "<div class=\"ux-marquee\">\n  <div class=\"ux-marquee-track\">\n    <span>Stripe</span><span>Linear</span><span>Vercel</span><span>Figma</span><span>Notion</span>\n    <span aria-hidden=\"true\">Stripe</span><span aria-hidden=\"true\">Linear</span><span aria-hidden=\"true\">Vercel</span><span aria-hidden=\"true\">Figma</span><span aria-hidden=\"true\">Notion</span>\n  </div>\n</div>\n",
+        "css": ".ux-marquee {\n  --ux-dur: 18000ms;\n  width: 320px;\n  overflow: hidden;\n  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);\n  font: 700 1.05rem system-ui, sans-serif;\n  color: #6d6a75;\n}\n.ux-marquee-track {\n  display: flex;\n  width: max-content;\n  animation: ux-marquee var(--ux-dur) linear infinite;\n}\n.ux-marquee-track > * { padding: 0 18px; white-space: nowrap; }\n.ux-marquee:hover .ux-marquee-track { animation-play-state: paused; }\n@keyframes ux-marquee { to { transform: translateX(-50%); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-marquee { overflow-x: auto; mask-image: none; }\n  .ux-marquee-track { animation: none; }\n  .ux-marquee-track > [aria-hidden=\"true\"] { display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "nav-hint",
+      "name": "First-run nav hint",
+      "category": "surface",
+      "summary": "A hint bubble rises above a tab, holds, and leaves on its own. Shown once per device.",
+      "useWhen": "Pointing out a new tab or gesture after an update.",
+      "avoidWhen": "Anything users must act on. Hints that vanish can't carry required info.",
+      "trigger": "on-mount",
+      "duration": "4540ms",
+      "easing": "cubic-bezier(.32,.72,0,1)",
+      "tags": [
+        "onboarding",
+        "tooltip",
+        "coachmark",
+        "tab-bar",
+        "mobile"
+      ],
+      "usage": "Timing: 700ms in, 3.5s hold, 340ms out. Reduced motion keeps the hold but drops the movement.",
+      "credit": [
+        {
+          "project": "colecta-web"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1885,
+      "code": {
+        "html": "<nav class=\"ux-nav-hint\">\n  <span class=\"ux-nav-hint-bubble\" role=\"status\">New: your reels live here</span>\n  <a href=\"#\">Home</a><a href=\"#\" class=\"ux-nav-hint-target\">Reels</a><a href=\"#\">Me</a>\n</nav>\n",
+        "css": ".ux-nav-hint {\n  --ux-dur: 4540ms;\n  position: relative;\n  display: flex;\n  justify-content: space-around;\n  width: 300px;\n  margin-top: 64px;\n  padding: 12px 0;\n  border-radius: 18px;\n  background: #fff;\n  box-shadow: 0 1px 8px rgba(0,0,0,.1);\n  font: 600 .9rem system-ui, sans-serif;\n}\n.ux-nav-hint a { color: #6d6a75; text-decoration: none; }\n.ux-nav-hint a.ux-nav-hint-target { color: #ff3d88; }\n.ux-nav-hint-bubble {\n  position: absolute;\n  bottom: calc(100% + 10px);\n  left: 50%;\n  padding: 8px 12px;\n  border-radius: 10px;\n  background: #16140f;\n  color: #fff;\n  white-space: nowrap;\n  font-size: .8rem;\n  opacity: 0;\n  transform: translate(-50%, 8px) scale(.96);\n  animation: ux-nav-hint var(--ux-dur) cubic-bezier(.32,.72,0,1) forwards;\n}\n.ux-nav-hint-bubble::after {\n  content: \"\";\n  position: absolute;\n  top: 100%;\n  left: 50%;\n  margin-left: -6px;\n  border: 6px solid transparent;\n  border-top-color: #16140f;\n}\n@keyframes ux-nav-hint {\n  0%     { opacity: 0; transform: translate(-50%, 8px) scale(.96); }\n  15.4%  { opacity: 1; transform: translate(-50%, 0) scale(1); }\n  92.5%  { opacity: 1; transform: translate(-50%, 0) scale(1); }\n  100%   { opacity: 0; transform: translate(-50%, 4px) scale(.98); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-nav-hint-bubble { animation-timing-function: steps(1, end); }\n}\n",
+        "js": "// Show once per device. localStorage can throw (private mode, sandboxed iframes), so guard it.\nfunction mount(root, { key = 'ux-nav-hint-seen' } = {}) {\n  const bubble = root.querySelector('.ux-nav-hint-bubble');\n  let seen = false;\n  try { seen = localStorage.getItem(key) === '1'; } catch {}\n  if (seen) { bubble.remove(); return () => {}; }\n  const done = () => { try { localStorage.setItem(key, '1'); } catch {} bubble.remove(); };\n  bubble.addEventListener('animationend', done);\n  return () => bubble.removeEventListener('animationend', done);\n}\n"
+      }
+    },
+    {
+      "id": "ornament-draw",
+      "name": "Ornament draw-on",
+      "category": "entrance",
+      "summary": "Decorative line art draws itself in. pathLength=1 means no JS measurement.",
+      "useWhen": "Invitations, certificates, editorial headers, section dividers.",
+      "avoidWhen": "Icons in controls. Drawing delays recognition.",
+      "trigger": "on-mount",
+      "duration": "1600ms",
+      "easing": "cubic-bezier(.65,0,.35,1)",
+      "tags": [
+        "svg",
+        "line-art",
+        "wedding",
+        "editorial",
+        "divider"
+      ],
+      "credit": [
+        {
+          "project": "wedding-planner"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "stroke-dashoffset"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 634,
+      "code": {
+        "html": "<svg class=\"ux-ornament-draw\" viewBox=\"0 0 240 40\" aria-hidden=\"true\">\n  <path pathLength=\"1\" d=\"M4 20h84c10 0 14-12 24-12s14 12 8 18-14 0-10-6 16-6 20 0 10 12 20 12 14-12 24-12h62\" />\n  <circle pathLength=\"1\" cx=\"120\" cy=\"20\" r=\"3\" />\n</svg>\n",
+        "css": ".ux-ornament-draw {\n  --ux-dur: 1600ms;\n  width: 240px;\n  fill: none;\n  stroke: #b8862b;\n  stroke-width: 1.5;\n  stroke-linecap: round;\n}\n.ux-ornament-draw path, .ux-ornament-draw circle {\n  stroke-dasharray: 1;\n  stroke-dashoffset: 1;\n  animation: ux-ornament-draw var(--ux-dur) cubic-bezier(.65,0,.35,1) forwards;\n}\n.ux-ornament-draw circle { animation-delay: calc(var(--ux-dur) * .6); animation-duration: calc(var(--ux-dur) * .4); }\n@keyframes ux-ornament-draw { to { stroke-dashoffset: 0; } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-ornament-draw path, .ux-ornament-draw circle { animation: none; stroke-dashoffset: 0; }\n}\n"
+      }
+    },
+    {
+      "id": "pop-badge",
+      "name": "Badge pop",
+      "category": "feedback",
+      "summary": "Scales past full size and settles. Makes a changed count impossible to miss.",
+      "useWhen": "Cart counts, unread badges, '+1', likes.",
+      "avoidWhen": "Counters that change many times per second.",
+      "trigger": "on-event",
+      "duration": "360ms",
+      "easing": "cubic-bezier(.34,1.56,.64,1)",
+      "tags": [
+        "badge",
+        "counter",
+        "notification",
+        "like"
+      ],
+      "usage": "Re-add the class (or change the element's key in React) each time the count changes.",
+      "credit": [
+        {
+          "project": "cah-game"
+        },
+        {
+          "project": "hum"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 703,
+      "code": {
+        "html": "<button class=\"ux-pop-badge-btn\">Cart <span class=\"ux-pop-badge\" aria-live=\"polite\">3</span></button>\n",
+        "css": ".ux-pop-badge-btn {\n  position: relative;\n  font: 600 1rem system-ui, sans-serif;\n  padding: .7em 1.2em;\n  border: 0;\n  border-radius: 999px;\n  background: #1f1f1f;\n  color: #fff;\n}\n.ux-pop-badge {\n  --ux-dur: 360ms;\n  position: absolute;\n  top: -6px;\n  right: -6px;\n  min-width: 22px;\n  height: 22px;\n  padding: 0 6px;\n  border-radius: 999px;\n  background: #ff3d88;\n  color: #fff;\n  font: 700 .75rem/22px system-ui, sans-serif;\n  animation: ux-pop-badge var(--ux-dur) cubic-bezier(.34,1.56,.64,1) both;\n}\n@keyframes ux-pop-badge {\n  0%   { opacity: 0; transform: scale(0); }\n  100% { opacity: 1; transform: scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-pop-badge { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "shine-sweep",
+      "name": "Shine sweep",
+      "category": "ambient",
+      "summary": "A gloss streak crosses a button every few seconds, then rests.",
+      "useWhen": "One upgrade or promo CTA per screen.",
+      "avoidWhen": "Regular buttons, or more than one per view.",
+      "trigger": "loop",
+      "duration": "3200ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "cta",
+        "upgrade",
+        "promo",
+        "button",
+        "gloss"
+      ],
+      "credit": [
+        {
+          "project": "cah-game"
+        },
+        {
+          "project": "mindra"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 864,
+      "code": {
+        "html": "<button class=\"ux-shine-sweep\">Go Pro</button>\n",
+        "css": ".ux-shine-sweep {\n  --ux-dur: 3200ms;\n  position: relative;\n  overflow: hidden;\n  padding: .85em 1.6em;\n  border: 0;\n  border-radius: 12px;\n  background: linear-gradient(135deg, #ff3d88, #ff8a5c);\n  color: #fff;\n  font: 700 1rem system-ui, sans-serif;\n  isolation: isolate;\n}\n.ux-shine-sweep::after {\n  content: \"\";\n  position: absolute;\n  top: -20%;\n  bottom: -20%;\n  left: 0;\n  width: 40%;\n  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);\n  transform: translateX(-150%) skewX(-20deg);\n  animation: ux-shine-sweep var(--ux-dur) ease-in-out infinite;\n  pointer-events: none;\n}\n@keyframes ux-shine-sweep {\n  0%   { transform: translateX(-150%) skewX(-20deg); }\n  30%, 100% { transform: translateX(300%) skewX(-20deg); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-shine-sweep::after { animation: none; display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "skeleton-shimmer",
+      "name": "Skeleton shimmer",
+      "category": "loading",
+      "summary": "Placeholder blocks with a travelling highlight. Transform-only, so it is cheap on long lists.",
+      "useWhen": "Content loads under ~3s where the layout is known.",
+      "avoidWhen": "Unknown layouts. Use use-skelly, which records and replays the real layout.",
+      "trigger": "loop",
+      "duration": "1400ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "skeleton",
+        "placeholder",
+        "loading",
+        "list"
+      ],
+      "usage": "For skeletons that match the real layout automatically, use use-skelly: https://github.com/sidhanshumonga/use-skelly",
+      "credit": [
+        {
+          "project": "use-skelly",
+          "url": "https://github.com/sidhanshumonga/use-skelly"
+        },
+        {
+          "project": "wedding-planner"
+        },
+        {
+          "project": "hum"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1010,
+      "code": {
+        "html": "<div class=\"ux-skeleton-shimmer\" aria-busy=\"true\" aria-label=\"Loading\">\n  <span class=\"ux-skeleton-shimmer-avatar\"></span>\n  <span class=\"ux-skeleton-shimmer-line\"></span>\n  <span class=\"ux-skeleton-shimmer-line ux-skeleton-shimmer-short\"></span>\n</div>\n",
+        "css": ".ux-skeleton-shimmer {\n  --ux-dur: 1400ms;\n  display: grid;\n  grid-template-columns: 44px 1fr;\n  gap: 8px 12px;\n  width: 300px;\n}\n.ux-skeleton-shimmer-avatar, .ux-skeleton-shimmer-line {\n  position: relative;\n  overflow: hidden;\n  background: #e8e6ee;\n}\n.ux-skeleton-shimmer-avatar { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; }\n.ux-skeleton-shimmer-line { height: 14px; border-radius: 7px; align-self: center; }\n.ux-skeleton-shimmer-short { width: 60%; }\n.ux-skeleton-shimmer-avatar::after, .ux-skeleton-shimmer-line::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);\n  transform: translateX(-100%);\n  animation: ux-skeleton-shimmer var(--ux-dur) ease-in-out infinite;\n}\n@keyframes ux-skeleton-shimmer { to { transform: translateX(100%); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-skeleton-shimmer-avatar::after, .ux-skeleton-shimmer-line::after { animation: none; display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "spring-arrival",
+      "name": "Spring arrival + haptic",
+      "category": "feedback",
+      "summary": "A bouncy spring pop paired with a success haptic. SwiftUI original, CSS twin for the web.",
+      "useWhen": "Arriving at a goal: workout logged, streak kept, check-in done.",
+      "avoidWhen": "Routine confirmations.",
+      "trigger": "on-mount",
+      "duration": "900ms",
+      "easing": "spring(response .5, dampingFraction .5)",
+      "tags": [
+        "spring",
+        "haptic",
+        "swiftui",
+        "ios",
+        "success"
+      ],
+      "usage": "The CSS easing is a sampled spring (linear()), so it matches the SwiftUI curve.",
+      "credit": [
+        {
+          "project": "bo"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 783,
+      "code": {
+        "html": "<div class=\"ux-spring-arrival\" role=\"status\"><span class=\"ux-spring-arrival-seal\">✓</span></div>\n",
+        "css": ".ux-spring-arrival { display: grid; place-items: center; min-height: 120px; }\n.ux-spring-arrival-seal {\n  --ux-dur: 900ms;\n  display: grid;\n  place-items: center;\n  width: 72px;\n  height: 72px;\n  border-radius: 50%;\n  background: #2ebd85;\n  color: #fff;\n  font: 800 2rem/1 system-ui, sans-serif;\n  animation: ux-spring-arrival var(--ux-dur) linear(0, 0.044, 0.157, 0.31, 0.48, 0.647, 0.799, 0.927, 1.027, 1.097, 1.141, 1.16, 1.161, 1.149, 1.127, 1.1, 1.072, 1.046, 1.023, 1.004, 0.99, 0.98, 0.975, 0.973, 0.974, 0.977, 0.981, 0.986, 0.99, 0.994, 0.998, 1) 150ms both;\n}\n@keyframes ux-spring-arrival {\n  from { opacity: 0; transform: scale(.4); }\n  to   { opacity: 1; transform: scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-spring-arrival-seal { animation: none; }\n}\n",
+        "swift": "import SwiftUI\n\nstruct ArrivalSeal: View {\n    @State private var arrived = false\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n\n    var body: some View {\n        Image(systemName: \"checkmark.seal.fill\")\n            .font(.system(size: 64))\n            .foregroundStyle(.green)\n            .scaleEffect(arrived ? 1 : 0.4)\n            .opacity(arrived ? 1 : 0)\n            .sensoryFeedback(.success, trigger: arrived)\n            .onAppear {\n                let anim: Animation = reduceMotion\n                    ? .easeOut(duration: 0.2)\n                    : .spring(response: 0.5, dampingFraction: 0.5).delay(0.15)\n                withAnimation(anim) { arrived = true }\n            }\n    }\n}\n"
+      }
+    },
+    {
+      "id": "squash-hop",
+      "name": "Squash-and-stretch hop",
+      "category": "feedback",
+      "summary": "Cartoon physics: anticipation squash, stretched jump, landing squash.",
+      "useWhen": "Mascots, empty states, 'tap me' nudges, playful loaders.",
+      "avoidWhen": "Serious or data-dense screens.",
+      "trigger": "loop",
+      "duration": "900ms",
+      "easing": "cubic-bezier(.3,.7,.4,1)",
+      "tags": [
+        "character",
+        "bounce",
+        "playful",
+        "loader"
+      ],
+      "credit": [
+        {
+          "project": "portfolio-v2"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 693,
+      "code": {
+        "html": "<div class=\"ux-squash-hop\"><span class=\"ux-squash-hop-ball\"></span></div>\n",
+        "css": ".ux-squash-hop {\n  --ux-dur: 900ms;\n  display: inline-grid;\n  place-items: end center;\n  height: 72px;\n}\n.ux-squash-hop-ball {\n  width: 36px;\n  height: 36px;\n  border-radius: 50%;\n  background: #ff3d88;\n  transform-origin: 50% 100%;\n  animation: ux-squash-hop var(--ux-dur) cubic-bezier(.3,.7,.4,1) infinite;\n}\n@keyframes ux-squash-hop {\n  0%   { transform: translateY(0) scale(1, 1); }\n  14%  { transform: translateY(2px) scale(1.14, .84); }\n  46%  { transform: translateY(-34px) scale(.96, 1.05); }\n  86%  { transform: translateY(0) scale(1.12, .88); }\n  100% { transform: translateY(0) scale(1, 1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-squash-hop-ball { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "stagger-reveal",
+      "name": "Scroll stagger reveal",
+      "category": "entrance",
+      "summary": "Children fade up one after another as the group scrolls into view. One observer for the whole page.",
+      "useWhen": "Feature grids, card lists, pricing tiers on marketing pages.",
+      "avoidWhen": "App screens people revisit. Re-animating known content slows them down.",
+      "trigger": "in-view",
+      "duration": "600ms",
+      "easing": "cubic-bezier(.22,.61,.36,1)",
+      "tags": [
+        "scroll",
+        "reveal",
+        "stagger",
+        "marketing",
+        "list"
+      ],
+      "usage": "Index comes from a --i custom property, so there's no nth-child list to maintain.",
+      "credit": [
+        {
+          "project": "colecta-web"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".36",
+        ".61",
+        "1)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1228,
+      "code": {
+        "html": "<ul class=\"ux-stagger-reveal\" data-ux-stagger>\n  <li>Measure</li><li>Compare</li><li>Improve</li><li>Ship</li>\n</ul>\n",
+        "css": ".ux-stagger-reveal {\n  --ux-dur: 600ms;\n  display: grid;\n  grid-template-columns: repeat(2, 140px);\n  gap: 10px;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n  font: 600 1rem system-ui, sans-serif;\n}\n.ux-stagger-reveal > * {\n  padding: 18px;\n  border-radius: 12px;\n  background: #f1eff6;\n  opacity: 0;\n  transform: translate3d(0, 22px, 0);\n  transition: opacity var(--ux-dur) cubic-bezier(.22,.61,.36,1), transform var(--ux-dur) cubic-bezier(.22,.61,.36,1);\n  transition-delay: calc(var(--i, 0) * 70ms);\n}\n.ux-stagger-reveal.is-in > * { opacity: 1; transform: none; }\n@media (prefers-reduced-motion: reduce) {\n  .ux-stagger-reveal > * { opacity: 1; transform: none; transition: none; }\n}\n",
+        "js": "// One shared IntersectionObserver; each group animates once, then is unobserved.\nfunction mount(root) {\n  const groups = root.querySelectorAll('[data-ux-stagger]');\n  groups.forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));\n  const io = new IntersectionObserver((entries) => {\n    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }\n  }, { rootMargin: '0px 0px -10% 0px' });\n  groups.forEach((g) => io.observe(g));\n  return () => io.disconnect();\n}\n"
+      }
+    },
+    {
+      "id": "stamp-slam",
+      "name": "Stamp slam",
+      "category": "feedback",
+      "summary": "A label drops in oversized and tilted, overshoots, then settles like a rubber stamp.",
+      "useWhen": "Approvals, 'done', 'verified', winning a round: one decisive moment per screen.",
+      "avoidWhen": "Frequent actions. It is loud on purpose.",
+      "trigger": "on-event",
+      "duration": "520ms",
+      "easing": "cubic-bezier(.2,.9,.3,1.2)",
+      "tags": [
+        "approve",
+        "success",
+        "confirm",
+        "badge",
+        "playful"
+      ],
+      "usage": "Insert the element (or re-add the class) when the approval happens.",
+      "credit": [
+        {
+          "project": "blank-slate"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 651,
+      "code": {
+        "html": "<div class=\"ux-stamp-slam\" role=\"status\">Approved</div>\n",
+        "css": ".ux-stamp-slam {\n  --ux-dur: 520ms;\n  display: inline-block;\n  padding: .35em .85em;\n  border: 3px solid currentColor;\n  border-radius: 8px;\n  color: #e5366f;\n  font: 800 1.5rem/1 system-ui, sans-serif;\n  letter-spacing: .08em;\n  text-transform: uppercase;\n  transform: rotate(-7deg);\n  animation: ux-stamp-slam var(--ux-dur) cubic-bezier(.2,.9,.3,1.2) both;\n}\n@keyframes ux-stamp-slam {\n  0%   { opacity: 0; transform: scale(2.4) rotate(-12deg); }\n  60%  { opacity: 1; transform: scale(.92) rotate(-7deg); }\n  100% { opacity: 1; transform: scale(1) rotate(-7deg); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-stamp-slam { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "success-check",
+      "name": "Success check sequence",
+      "category": "feedback",
+      "summary": "The ring draws, the tick draws, then title and subtitle rise in a short stagger.",
+      "useWhen": "Payment or booking confirmation, account created, form sent.",
+      "avoidWhen": "Inline saves. Use a toast there.",
+      "trigger": "on-mount",
+      "duration": "900ms",
+      "easing": "cubic-bezier(.65,0,.35,1)",
+      "tags": [
+        "success",
+        "payment",
+        "confirm",
+        "svg",
+        "stagger"
+      ],
+      "usage": "pathLength=\"1\" on the SVG shapes means no JS measuring is needed.",
+      "credit": [
+        {
+          "project": "wedding-planner"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "stroke-dashoffset",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1446,
+      "code": {
+        "html": "<div class=\"ux-success-check\" role=\"status\">\n  <svg viewBox=\"0 0 52 52\" aria-hidden=\"true\">\n    <circle class=\"ux-success-check-ring\" cx=\"26\" cy=\"26\" r=\"24\" pathLength=\"1\" />\n    <path class=\"ux-success-check-tick\" d=\"M15 27l7 7 15-16\" pathLength=\"1\" />\n  </svg>\n  <p class=\"ux-success-check-title\">Payment received</p>\n  <p class=\"ux-success-check-sub\">Your plan is active now</p>\n</div>\n",
+        "css": ".ux-success-check {\n  --ux-dur: 900ms;\n  display: grid;\n  justify-items: center;\n  gap: 4px;\n  font-family: system-ui, sans-serif;\n  text-align: center;\n}\n.ux-success-check svg { width: 64px; height: 64px; fill: none; stroke: #2ebd85; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }\n.ux-success-check-ring, .ux-success-check-tick { stroke-dasharray: 1; stroke-dashoffset: 1; }\n.ux-success-check-ring { animation: ux-success-check-draw calc(var(--ux-dur) * .55) cubic-bezier(.65,0,.35,1) forwards; }\n.ux-success-check-tick { animation: ux-success-check-draw calc(var(--ux-dur) * .35) calc(var(--ux-dur) * .5) cubic-bezier(.65,0,.35,1) forwards; }\n.ux-success-check-title, .ux-success-check-sub { margin: 0; opacity: 0; animation: ux-success-check-rise 400ms cubic-bezier(.22,.61,.36,1) forwards; }\n.ux-success-check-title { font-weight: 700; font-size: 1.1rem; margin-top: 8px; animation-delay: calc(var(--ux-dur) * .7); }\n.ux-success-check-sub { color: #777; font-size: .9rem; animation-delay: calc(var(--ux-dur) * .8); }\n@keyframes ux-success-check-draw { to { stroke-dashoffset: 0; } }\n@keyframes ux-success-check-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-success-check-ring, .ux-success-check-tick { animation: none; stroke-dashoffset: 0; }\n  .ux-success-check-title, .ux-success-check-sub { animation: none; opacity: 1; }\n}\n"
+      }
+    },
+    {
+      "id": "tap-haptic",
+      "name": "Tap press + haptic",
+      "category": "feedback",
+      "summary": "Buttons that compress under your thumb, with an optional short vibration on Android.",
+      "useWhen": "Primary buttons in mobile web apps and PWAs.",
+      "avoidWhen": "Desktop-only UIs. Skip the vibration for anything frequent.",
+      "trigger": "on-event",
+      "duration": "120ms",
+      "easing": "cubic-bezier(.2,0,0,1)",
+      "tags": [
+        "press",
+        "button",
+        "haptic",
+        "mobile",
+        "pwa"
+      ],
+      "credit": [
+        {
+          "project": "calm-world"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "0",
+        "1)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1001,
+      "code": {
+        "html": "<button class=\"ux-tap-haptic\" data-haptic=\"light\">Hold to feel it</button>\n",
+        "css": ".ux-tap-haptic {\n  --ux-dur: 120ms;\n  font: 600 1rem system-ui, sans-serif;\n  padding: .85em 1.4em;\n  border: 0;\n  border-radius: 14px;\n  background: #ff3d88;\n  color: #fff;\n  transition: transform var(--ux-dur) cubic-bezier(.2,0,0,1);\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n}\n.ux-tap-haptic:active { transform: scale(.96); }\n@media (prefers-reduced-motion: reduce) {\n  .ux-tap-haptic { transition: none; }\n}\n",
+        "js": "// Tiny haptics helper. iOS Safari has no Vibration API, so this quietly does nothing there.\nconst haptics = {\n  light: () => navigator.vibrate?.(10),\n  medium: () => navigator.vibrate?.(20),\n  success: () => navigator.vibrate?.([12, 40, 18]),\n  error: () => navigator.vibrate?.([30, 50, 30]),\n};\n\nfunction mount(root) {\n  const onDown = (e) => {\n    const b = e.target.closest('[data-haptic]');\n    if (b) haptics[b.dataset.haptic]?.();\n  };\n  root.addEventListener('pointerdown', onDown);\n  return () => root.removeEventListener('pointerdown', onDown);\n}\n"
+      }
+    },
+    {
+      "id": "tick-wave",
+      "name": "Listening wave",
+      "category": "loading",
+      "summary": "Five bars breathing in a wave. Reads as 'listening' or 'thinking'.",
+      "useWhen": "Voice input, AI thinking, audio recording.",
+      "avoidWhen": "Silent background work. It implies sound or speech.",
+      "trigger": "loop",
+      "duration": "1000ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "voice",
+        "audio",
+        "thinking",
+        "ai",
+        "equalizer"
+      ],
+      "credit": [
+        {
+          "project": "colecta-web"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 763,
+      "code": {
+        "html": "<div class=\"ux-tick-wave\" role=\"status\" aria-label=\"Listening\">\n  <i></i><i></i><i></i><i></i><i></i>\n</div>\n",
+        "css": ".ux-tick-wave {\n  --ux-dur: 1000ms;\n  display: inline-flex;\n  align-items: flex-end;\n  gap: 4px;\n  height: 32px;\n}\n.ux-tick-wave i {\n  width: 5px;\n  height: 100%;\n  border-radius: 3px;\n  background: #ff3d88;\n  transform: scaleY(.3);\n  transform-origin: 50% 100%;\n  animation: ux-tick-wave var(--ux-dur) ease-in-out infinite;\n}\n.ux-tick-wave i:nth-child(2) { animation-delay: -800ms; }\n.ux-tick-wave i:nth-child(3) { animation-delay: -600ms; }\n.ux-tick-wave i:nth-child(4) { animation-delay: -400ms; }\n.ux-tick-wave i:nth-child(5) { animation-delay: -200ms; }\n@keyframes ux-tick-wave {\n  0%, 100% { transform: scaleY(.3); }\n  50% { transform: scaleY(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-tick-wave i { animation: none; transform: scaleY(.6); }\n}\n"
+      }
+    },
+    {
+      "id": "typing-dots",
+      "name": "Typing dots",
+      "category": "loading",
+      "summary": "Three dots rising in turn: someone, or something, is writing.",
+      "useWhen": "Chat, AI replies, collaborative presence.",
+      "avoidWhen": "Waits longer than ~10s. Switch to progress or a status message.",
+      "trigger": "loop",
+      "duration": "1200ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "chat",
+        "typing",
+        "ai",
+        "presence"
+      ],
+      "credit": [
+        {
+          "project": "cah-game"
+        },
+        {
+          "project": "mindra"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 661,
+      "code": {
+        "html": "<span class=\"ux-typing-dots\" role=\"status\" aria-label=\"Typing\"><i></i><i></i><i></i></span>\n",
+        "css": ".ux-typing-dots {\n  --ux-dur: 1200ms;\n  display: inline-flex;\n  gap: 5px;\n  padding: 12px 14px;\n  border-radius: 18px;\n  background: #efedf3;\n}\n.ux-typing-dots i {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: #8a8794;\n  animation: ux-typing-dots var(--ux-dur) ease-in-out infinite;\n}\n.ux-typing-dots i:nth-child(2) { animation-delay: 160ms; }\n.ux-typing-dots i:nth-child(3) { animation-delay: 320ms; }\n@keyframes ux-typing-dots {\n  0%, 60%, 100% { transform: translateY(0); opacity: .45; }\n  30% { transform: translateY(-5px); opacity: 1; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-typing-dots i { animation: none; opacity: .7; }\n}\n"
+      }
+    },
+    {
+      "id": "undo-toast-drain",
+      "name": "Undo toast with draining timer",
+      "category": "loading",
+      "summary": "A toast whose bar drains until the undo window closes. Hover pauses it.",
+      "useWhen": "Destructive actions you allow undoing: delete, archive, send.",
+      "avoidWhen": "Messages without an action. A timer with nothing to do is just pressure.",
+      "trigger": "on-event",
+      "duration": "5000ms",
+      "easing": "linear",
+      "tags": [
+        "toast",
+        "undo",
+        "timer",
+        "delete",
+        "snackbar"
+      ],
+      "usage": "The timer uses scaleX, not width, so it never triggers layout. It also keeps running with reduced motion, because the undo deadline is real.",
+      "credit": [
+        {
+          "project": "uxe.fyi",
+          "url": "https://uxe.fyi"
+        },
+        {
+          "project": "ai-apps-store"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1721,
+      "code": {
+        "html": "<div class=\"ux-undo-toast-drain\" role=\"status\">\n  <span>Message archived</span>\n  <button type=\"button\">Undo</button>\n  <i class=\"ux-undo-toast-drain-bar\" aria-hidden=\"true\"></i>\n</div>\n",
+        "css": ".ux-undo-toast-drain {\n  --ux-dur: 5000ms;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 18px;\n  overflow: hidden;\n  padding: 12px 14px 14px 18px;\n  border-radius: 12px;\n  background: #1c1c1f;\n  color: #f2f2f2;\n  font: 500 .95rem system-ui, sans-serif;\n  animation: ux-undo-toast-drain-in 280ms cubic-bezier(.22,.61,.36,1) both;\n}\n.ux-undo-toast-drain button { border: 0; background: none; color: #ff6fa6; font: 700 .95rem system-ui, sans-serif; cursor: pointer; }\n.ux-undo-toast-drain-bar {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 3px;\n  background: #ff3d88;\n  transform-origin: 0 50%;\n  animation: ux-undo-toast-drain-bar var(--ux-dur) linear forwards;\n}\n.ux-undo-toast-drain:hover .ux-undo-toast-drain-bar,\n.ux-undo-toast-drain:focus-within .ux-undo-toast-drain-bar { animation-play-state: paused; }\n@keyframes ux-undo-toast-drain-in { from { opacity: 0; transform: translateY(8px); } }\n@keyframes ux-undo-toast-drain-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-undo-toast-drain { animation: none; }\n}\n",
+        "js": "// Commit the action when the bar finishes; cancel it on Undo.\nfunction mount(root, { onCommit = () => {}, onUndo = () => {} } = {}) {\n  const toast = root.querySelector('.ux-undo-toast-drain');\n  const bar = toast.querySelector('.ux-undo-toast-drain-bar');\n  const done = () => { onCommit(); toast.remove(); };\n  const undo = () => { bar.removeEventListener('animationend', done); onUndo(); toast.remove(); };\n  bar.addEventListener('animationend', done);\n  toast.querySelector('button').addEventListener('click', undo);\n  return () => bar.removeEventListener('animationend', done);\n}\n"
+      }
+    }
+  ]
+}

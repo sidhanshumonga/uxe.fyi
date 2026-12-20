@@ -13,6 +13,7 @@ export const NAV_ITEMS = [
   { path: '/roadmaps', label: 'Roadmaps' },
   { path: '/thinking', label: 'Thinking' },
   { path: '/breakdowns', label: 'Breakdowns' },
+  { path: '/skills', label: 'Skills' },
   { path: '/community', label: 'Community' },
   { path: '/resources', label: 'Resources' },
 ];
