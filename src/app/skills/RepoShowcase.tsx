@@ -11,7 +11,8 @@ const TREE = `uxe-skills/
 │   │   │   ├── snippets/    ← one folder per animation
 │   │   │   └── scripts/     ← search · lint
 │   │   ├── animate/         ← /ui-motion:animate
-│   │   └── audit-motion/    ← /ui-motion:audit-motion
+│   │   ├── audit-motion/    ← /ui-motion:audit-motion
+│   │   └── motion-perf/     ← measures CLS, paint, frames
 │   └── hooks/hooks.json     ← lint after every edit
 ├── CONTRIBUTING.md
 └── LICENSE                  ← MIT`;
@@ -27,8 +28,8 @@ export async function RepoShowcase({ snippetCount }: { snippetCount: number }) {
     ...(stats && stats.stars > 0 ? ([[fmt(stats.stars), stats.stars === 1 ? 'star' : 'stars']] as [string, string][]) : []),
     ...(stats && stats.forks > 0 ? ([[fmt(stats.forks), stats.forks === 1 ? 'fork' : 'forks']] as [string, string][]) : []),
     [String(snippetCount), 'animations'],
-    ['3', 'skills + lint hook'],
-    ['~200', 'tokens per session'],
+    ['4', 'skills + lint hook'],
+    ['~300', 'tokens per session'],
     ['MIT', 'licence'],
   ];
 
@@ -45,8 +46,10 @@ export async function RepoShowcase({ snippetCount }: { snippetCount: number }) {
             </h2>
             <p className="dim sk-repo-desc">
               A Claude Code plugin marketplace and open Agent Skills for UI craft. <code className="mono">ui-motion</code> gives
-              your coding agent this whole catalog, the timing and performance rules behind it, and a linter that flags janky or
-              inaccessible animation right after each edit. It works in Claude Code, Codex, Cursor and Copilot.
+              your coding agent this whole catalog, the timing and performance rules behind it, a linter that flags janky or
+              inaccessible animation right after each edit, and <code className="mono">motion-perf</code>, which measures what your
+              page&apos;s motion really costs: layout shift, content hidden or pushed around, paint delay and dropped frames. It works
+              in Claude Code, Codex, Cursor and Copilot.
             </p>
             <dl className="sk-repo-facts">
               {facts.map(([v, l]) => (
