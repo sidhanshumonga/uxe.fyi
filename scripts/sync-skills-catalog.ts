@@ -7,38 +7,62 @@
 //
 // Vendoring (instead of fetching during `next build`) keeps builds offline-safe
 // and means every catalog change reaches the site through a reviewed PR.
+// The exact uxe-skills commit each update came from is recorded in
+// src/data/skills-catalog.source.json, and remote refs are resolved to a commit
+// before downloading, so the vendored file always matches one known revision.
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Catalog } from '../src/lib/skills-schema';
 
+const REPO = 'sidhanshumonga/uxe-skills';
 const CATALOG_PATH = 'plugins/ui-motion/skills/motion/catalog.json';
 const out = path.join(process.cwd(), 'src', 'data', 'skills-catalog.json');
+const sourceOut = path.join(process.cwd(), 'src', 'data', 'skills-catalog.source.json');
 
-async function load(): Promise<string> {
+type Source = { repo: string; path: string; commit: string | null; from: 'github' | 'local-checkout'; ref?: string };
+
+async function load(): Promise<{ text: string; source: Source }> {
   const args = process.argv.slice(2);
   const refAt = args.indexOf('--ref');
   const ref = refAt >= 0 ? args[refAt + 1] : 'main';
   const local = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--ref');
-  if (local) return fs.readFileSync(path.resolve(local, CATALOG_PATH), 'utf8');
-  const url = `https://raw.githubusercontent.com/sidhanshumonga/uxe-skills/${ref}/${CATALOG_PATH}`;
+  if (local) {
+    let commit: string | null = null;
+    try {
+      commit = execFileSync('git', ['-C', path.resolve(local), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+      const dirty = execFileSync('git', ['-C', path.resolve(local), 'status', '--porcelain', '--', CATALOG_PATH], { encoding: 'utf8' }).trim();
+      if (dirty) console.warn(`warning: ${CATALOG_PATH} has uncommitted changes in ${local}; the recorded commit won't match it exactly`);
+    } catch {
+      console.warn(`warning: ${local} is not a git checkout; no commit recorded`);
+    }
+    return { text: fs.readFileSync(path.resolve(local, CATALOG_PATH), 'utf8'), source: { repo: REPO, path: CATALOG_PATH, commit, from: 'local-checkout' } };
+  }
+  // Resolve the ref to one commit first, then download that exact revision.
+  const shaRes = await fetch(`https://api.github.com/repos/${REPO}/commits/${encodeURIComponent(ref)}`, { headers: { Accept: 'application/vnd.github.sha' } });
+  if (!shaRes.ok) throw new Error(`could not resolve ${REPO}@${ref} → ${shaRes.status}`);
+  const commit = (await shaRes.text()).trim();
+  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`unexpected commit for ${ref}: ${commit.slice(0, 60)}`);
+  const url = `https://raw.githubusercontent.com/${REPO}/${commit}/${CATALOG_PATH}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`GET ${url} → ${res.status}`);
-  return res.text();
+  return { text: await res.text(), source: { repo: REPO, path: CATALOG_PATH, commit, from: 'github', ref } };
 }
 
 async function main() {
-  const text = await load();
+  const { text, source } = await load();
   const parsed = Catalog.parse(JSON.parse(text)); // fail loudly on schema drift
   const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
-  if (prev === text) {
+  if (prev === text && fs.existsSync(sourceOut)) {
     console.log(`skills catalog unchanged (${parsed.count} snippets)`);
     return;
   }
   fs.writeFileSync(out, text);
+  fs.writeFileSync(sourceOut, JSON.stringify(source, null, 2) + '\n');
   const before = prev ? (JSON.parse(prev).snippets as { id: string }[]).map((s) => s.id) : [];
   const added = parsed.snippets.map((s) => s.id).filter((id) => !before.includes(id));
-  console.log(`skills catalog updated: ${parsed.count} snippets${added.length ? ` (new: ${added.join(', ')})` : ''}`);
+  console.log(`skills catalog updated: ${parsed.count} snippets${added.length ? ` (new: ${added.join(', ')})` : ''} from ${source.repo}@${source.commit?.slice(0, 7) ?? 'unknown'}`);
 }
 
 main().catch((e) => {

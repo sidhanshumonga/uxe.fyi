@@ -2,3 +2,14 @@
 # Add co-maintainers or area owners as the project grows, e.g.:
 #   /content/breakdowns/  @sidhanshumonga @breakdown-reviewer
 *  @sidhanshumonga
+
+# Executable and pipeline code: changes here run with site or CI privileges.
+# With "Require review from Code Owners" on in branch protection, these always
+# need the maintainer's approval, even if a co-maintainer is added above.
+/content/breakdowns/**/Demo.tsx  @sidhanshumonga
+/src/                            @sidhanshumonga
+/scripts/                        @sidhanshumonga
+/.github/                        @sidhanshumonga
+/next.config.ts                  @sidhanshumonga
+/package.json                    @sidhanshumonga
+/package-lock.json               @sidhanshumonga

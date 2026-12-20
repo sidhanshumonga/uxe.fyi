@@ -184,6 +184,9 @@ Breakdowns are the heart of uxe.fyi: one real interaction, taken apart, with a d
 - [ ] Works at phone width (375px)
 - [ ] No new npm dependencies without asking in the issue first
 - [ ] Self-contained: no network calls, no global styles leaking out
+- [ ] No `dangerouslySetInnerHTML`, `eval`, cookies, storage or access to `window.parent`
+
+**Why demos get a closer review:** a `Demo.tsx` isn't content, it's application code. It's imported into the site and runs with the same access as everything else on uxe.fyi, unlike MDX (where JavaScript is blocked) and the motion snippets on /skills (which run in a sandboxed frame). So every demo is reviewed like a code change, by a code owner, before it merges.
 
 ## Contributing code
 

@@ -68,9 +68,24 @@ const HARNESS = `
 })();
 `;
 
+// The frame already has an opaque origin (no allow-same-origin). This policy also
+// stops a snippet from loading or sending anything over the network: snippets are
+// self-contained by rule, so only inline code and data:/blob: media are allowed.
+export const PREVIEW_CSP = [
+  "default-src 'none'",
+  "script-src 'unsafe-inline'",
+  "style-src 'unsafe-inline'",
+  'img-src data: blob:',
+  'media-src data: blob:',
+  'font-src data:',
+  "connect-src 'none'",
+  "form-action 'none'",
+  "base-uri 'none'",
+].join('; ');
+
 export function buildSrcdoc(s: PreviewSnippet, opts: { reduce?: boolean } = {}): string {
   return [
-    '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+    `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}"><meta name="viewport" content="width=device-width,initial-scale=1">`,
     `<style>${STAGE_CSS}</style>`,
     `<style id="ux-css">${escapeFor('style', s.code.css)}</style>`,
     '<style id="ux-dur"></style>',
