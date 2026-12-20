@@ -44,6 +44,24 @@ describe('preview srcdoc', () => {
     expect(doc).toContain('<template id="t">');
     expect(doc).toContain("type === 'ux-play'");
   });
+
+  it('blocks network access inside the frame with a CSP', () => {
+    const doc = buildSrcdoc(toPreview(getSnippets()[0]));
+    const csp = doc.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] ?? '';
+    expect(csp).toContain("default-src 'none'");
+    expect(csp).toContain("connect-src 'none'");
+    expect(csp).not.toMatch(/https?:/);
+    // The policy must come before any snippet code so it applies to all of it.
+    expect(doc.indexOf('Content-Security-Policy')).toBeLessThan(doc.indexOf('id="ux-css"'));
+  });
+
+  it('every catalog snippet is self-contained (no external URLs the CSP would block)', () => {
+    for (const s of getSnippets()) {
+      const code = [s.code.html, s.code.css, s.code.js ?? ''].join('\n');
+      const external = code.match(/(?:src|href)\s*=\s*["']https?:|url\(\s*["']?https?:|@import|fetch\(/);
+      expect(external, s.id).toBeNull();
+    }
+  });
 });
 
 import { roundedCount } from '../src/lib/skills-types';
