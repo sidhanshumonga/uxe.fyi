@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 111,
+  "count": 113,
   "snippets": [
     {
       "id": "accordion-reveal",
@@ -1970,6 +1970,52 @@
       }
     },
     {
+      "id": "hold-to-confirm",
+      "name": "Hold to confirm",
+      "category": "feedback",
+      "summary": "Press and hold a destructive button: a fill sweeps across while you hold, then the button turns solid red with 'Release to delete', and letting go early cancels.",
+      "useWhen": "Destructive or costly actions people trigger on purpose but rarely by accident: delete a project, end a call for everyone, discard a recording, send money from a mobile app.",
+      "avoidWhen": "Frequent or reversible actions; give those an undo toast instead. Don't make holding the only way: people with tremors or switch access struggle to hold, so keep a confirm dialog or undo route too.",
+      "trigger": "on-event",
+      "duration": "1200ms",
+      "easing": "linear",
+      "tags": [
+        "destructive",
+        "confirm",
+        "delete",
+        "long-press",
+        "button"
+      ],
+      "usage": "Listen for the bubbling 'ux-hold-to-confirm' event. The action commits on release once the fill is full, never on the press itself, so it meets WCAG 2.5.2 Pointer Cancellation; sliding off or letting go early resets. Holding Space or Enter works the same from the keyboard. The fill is linear on purpose: it is a timer, so its speed must be honest. With reduced motion the fill deepens in place instead of sweeping. Tune the hold with --ux-dur (keep it between ~800ms and 1.5s). Replace the demo reset with your own delete.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-21",
+      "properties": [
+        ".2",
+        "0",
+        "1)",
+        "color",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 4253,
+      "code": {
+        "html": "<button type=\"button\" class=\"ux-hold-to-confirm\" aria-describedby=\"ux-hold-to-confirm-hint\">\n  <i class=\"ux-hold-to-confirm-fill\" aria-hidden=\"true\"></i>\n  <span class=\"ux-hold-to-confirm-label\">Hold to delete</span>\n</button>\n<p id=\"ux-hold-to-confirm-hint\" class=\"ux-hold-to-confirm-hint\">Press and hold, then let go. Let go early to cancel.</p>\n",
+        "css": ".ux-hold-to-confirm { --ux-dur: 1200ms; position: relative; display: inline-grid; place-items: center; min-width: min(200px, 100%); overflow: hidden; padding: 13px 22px; border: 0; border-radius: 12px; background: #fbe3e1; color: #9b1c13; font: 650 .95rem system-ui, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }\n.ux-hold-to-confirm:focus-visible { outline: 2px solid #9b1c13; outline-offset: 3px; }\n.ux-hold-to-confirm-fill { position: absolute; inset: 0; background: #f5c2bd; transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(.4,0,.2,1); }\n.ux-hold-to-confirm-label { position: relative; transition: color 120ms linear; }\n.ux-hold-to-confirm.is-holding .ux-hold-to-confirm-fill { transform: scaleX(1); transition: transform var(--ux-dur) linear; }\n.ux-hold-to-confirm.is-armed,\n.ux-hold-to-confirm.is-done { background: #d93025; }\n.ux-hold-to-confirm.is-armed .ux-hold-to-confirm-label,\n.ux-hold-to-confirm.is-done .ux-hold-to-confirm-label { color: #fff; }\n.ux-hold-to-confirm.is-armed .ux-hold-to-confirm-fill,\n.ux-hold-to-confirm.is-done .ux-hold-to-confirm-fill { opacity: 0; transition: none; }\n.ux-hold-to-confirm.is-done { animation: ux-hold-to-confirm-done 320ms cubic-bezier(.2,.8,.2,1); }\n.ux-hold-to-confirm-hint { margin: 8px 0 0; color: #6b6875; font: 400 .8rem system-ui, sans-serif; }\n@keyframes ux-hold-to-confirm-done { 40% { transform: scale(.96); } }\n@media (prefers-reduced-motion: reduce) {\n  /* No sweep: the fill deepens in place over the same hold time, so the wait is still visible. */\n  .ux-hold-to-confirm-fill { transform: none; opacity: 0; transition: opacity 120ms linear; }\n  .ux-hold-to-confirm.is-holding .ux-hold-to-confirm-fill { transform: none; opacity: 1; transition: opacity var(--ux-dur) linear; }\n  .ux-hold-to-confirm.is-done { animation: none; }\n}\n",
+        "js": "// Press and hold to fill; the action commits on release once full (WCAG 2.5.2: nothing fires on\n// the down-event, and letting go early cancels). Space or Enter held on the keyboard works the same.\nfunction mount(root) {\n  const btn = root.matches('.ux-hold-to-confirm') ? root : root.querySelector('.ux-hold-to-confirm');\n  const label = btn.querySelector('.ux-hold-to-confirm-label');\n  const idle = label.textContent;\n  const dur = parseFloat(getComputedStyle(btn).getPropertyValue('--ux-dur')) || 1200;\n  let timer = 0, reset = 0, holding = false;\n  const set = (cls, text) => { btn.classList.remove('is-holding', 'is-armed', 'is-done'); if (cls) btn.classList.add(cls); label.textContent = text; };\n  const start = () => {\n    if (holding || btn.classList.contains('is-done')) return;\n    holding = true;\n    set('is-holding', 'Keep holding…');\n    timer = setTimeout(() => set('is-armed', 'Release to delete'), dur);\n  };\n  const end = (commit) => {\n    if (!holding) return;\n    holding = false;\n    clearTimeout(timer);\n    if (commit && btn.classList.contains('is-armed')) {\n      set('is-done', 'Deleted');\n      btn.dispatchEvent(new CustomEvent('ux-hold-to-confirm', { bubbles: true }));\n      reset = setTimeout(() => set('', idle), 1800); // demo only: a real app removes the item\n    } else set('', idle);\n  };\n  const down = (e) => { if (e.button === 0) { btn.setPointerCapture(e.pointerId); start(); } };\n  const up = (e) => {\n    // Released outside the button counts as cancel, like a normal click.\n    const r = btn.getBoundingClientRect();\n    end(e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom);\n  };\n  const cancel = () => end(false);\n  const keydown = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } };\n  const keyup = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); end(true); } };\n  const menu = (e) => e.preventDefault(); // stop the long-press menu on touch\n  const on = [['pointerdown', down], ['pointerup', up], ['pointercancel', cancel], ['blur', cancel], ['keydown', keydown], ['keyup', keyup], ['contextmenu', menu]];\n  on.forEach(([t, f]) => btn.addEventListener(t, f));\n  return () => { clearTimeout(timer); clearTimeout(reset); on.forEach(([t, f]) => btn.removeEventListener(t, f)); };\n}\n"
+      }
+    },
+    {
       "id": "hover-tilt",
       "name": "3D tilt with glare",
       "category": "ambient",
@@ -2259,6 +2305,45 @@
       "code": {
         "html": "<nav class=\"ux-link-underline\"><a href=\"#\">Work</a><a href=\"#\">Writing</a><a href=\"#\">About</a></nav>\n",
         "css": ".ux-link-underline { --ux-dur: 280ms; display: flex; gap: 24px; font: 600 1.1rem system-ui, sans-serif; }\n.ux-link-underline a { position: relative; color: #1f1f1f; text-decoration: none; padding-bottom: 2px; }\n.ux-link-underline a::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ff3d88; transform: scaleX(0); transform-origin: 100% 50%; transition: transform var(--ux-dur) cubic-bezier(.65,0,.35,1); }\n.ux-link-underline a:hover::after, .ux-link-underline a:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }\n.ux-link-underline a:focus-visible { outline: 2px solid #ff3d88; outline-offset: 4px; border-radius: 2px; }\n@media (prefers-reduced-motion: reduce) { .ux-link-underline a::after { transition: none; } }\n"
+      }
+    },
+    {
+      "id": "list-reorder",
+      "name": "List reorder",
+      "category": "feedback",
+      "summary": "Change the sort and every row glides from its old place to its new one, so you can follow where an item went instead of re-reading the whole list.",
+      "useWhen": "Sort and filter toggles on short lists, leaderboards after a score update, drag-to-reorder drops, a task moving to the top when it's starred.",
+      "avoidWhen": "Lists longer than one screen or virtualised lists (rows off-screen have nothing to glide from), and live feeds that re-sort every second; animate only changes the user caused or is watching.",
+      "trigger": "on-event",
+      "duration": "420ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "list",
+        "sort",
+        "reorder",
+        "flip",
+        "leaderboard"
+      ],
+      "usage": "FLIP with the Web Animations API: read each row's top, re-order the DOM, then animate translateY from the old offset to none. Nothing animates layout, so it works for any row height. Rows moving up get a higher z-index so they pass over the others. With reduced motion, rows that changed place dip in opacity instead of travelling. The visually hidden status line tells screen readers the new order. In React, measure in useLayoutEffect after the re-render (or wrap the update in document.startViewTransition where supported).",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-21",
+      "properties": [],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": false,
+        "zeroJs": false
+      },
+      "bytes": 3479,
+      "code": {
+        "html": "<div class=\"ux-list-reorder\">\n  <div class=\"ux-list-reorder-bar\">\n    <span>Sort by</span>\n    <button type=\"button\" data-sort=\"score\" aria-pressed=\"true\">Score</button>\n    <button type=\"button\" data-sort=\"name\" aria-pressed=\"false\">Name</button>\n  </div>\n  <ol>\n    <li data-name=\"Mira\" data-score=\"92\"><b>Mira</b><span>92</span></li>\n    <li data-name=\"Arjun\" data-score=\"87\"><b>Arjun</b><span>87</span></li>\n    <li data-name=\"Lena\" data-score=\"74\"><b>Lena</b><span>74</span></li>\n    <li data-name=\"Bo\" data-score=\"61\"><b>Bo</b><span>61</span></li>\n  </ol>\n  <p class=\"ux-list-reorder-sr\" role=\"status\" aria-live=\"polite\"></p>\n</div>\n",
+        "css": ".ux-list-reorder { --ux-dur: 420ms; width: min(280px, 100%); font: 500 .95rem system-ui, sans-serif; color: #1c1c1f; }\n.ux-list-reorder-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: #6b6875; font-size: .85rem; }\n.ux-list-reorder-bar button { padding: 5px 10px; border: 1px solid #d9d4c7; border-radius: 999px; background: #fff; color: #1c1c1f; font: 600 .8rem system-ui, sans-serif; cursor: pointer; }\n.ux-list-reorder-bar button[aria-pressed=\"true\"] { border-color: #1c1c1f; background: #1c1c1f; color: #fff; }\n.ux-list-reorder-bar button:focus-visible { outline: 2px solid #3b5bdb; outline-offset: 2px; }\n.ux-list-reorder ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }\n.ux-list-reorder li { position: relative; display: flex; justify-content: space-between; padding: 11px 14px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }\n.ux-list-reorder li span { font-variant-numeric: tabular-nums; color: #6b6875; }\n.ux-list-reorder li.is-moving { z-index: 1; }\n.ux-list-reorder-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n",
+        "js": "// Re-sorts the list, then FLIPs each row from its old position to its new one (transform only),\n// so people can follow where an item went. Rows that moved up glide over the ones moving down.\nfunction mount(root) {\n  const box = root.matches('.ux-list-reorder') ? root : root.querySelector('.ux-list-reorder');\n  const list = box.querySelector('ol');\n  const status = box.querySelector('[role=\"status\"]');\n  const reduce = matchMedia('(prefers-reduced-motion: reduce)');\n  const dur = parseFloat(getComputedStyle(box).getPropertyValue('--ux-dur')) || 420;\n  const compare = {\n    score: (a, b) => b.dataset.score - a.dataset.score,\n    name: (a, b) => a.dataset.name.localeCompare(b.dataset.name),\n  };\n  const sort = (key) => {\n    const rows = [...list.children];\n    // Measure where rows are on screen (mid-glide included), then stop any glide in progress.\n    const first = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));\n    rows.forEach((r) => { r.getAnimations().forEach((a) => a.cancel()); r.classList.remove('is-moving'); });\n    rows.slice().sort(compare[key]).forEach((r) => list.append(r));\n    for (const r of rows) {\n      const dy = first.get(r) - r.getBoundingClientRect().top;\n      if (!dy) continue;\n      if (reduce.matches) {\n        // No travel: a short dip in opacity still marks which rows changed place.\n        r.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });\n        continue;\n      }\n      r.classList.toggle('is-moving', dy > 0);\n      const a = r.animate(\n        [{ transform: `translateY(${dy}px)` }, { transform: 'none' }],\n        { duration: dur, easing: 'cubic-bezier(.2,.8,.2,1)' }\n      );\n      a.onfinish = () => r.classList.remove('is-moving');\n    }\n    status.textContent = `Sorted by ${key}`;\n  };\n  const onClick = (e) => {\n    const btn = e.target.closest('button[data-sort]');\n    if (!btn || btn.getAttribute('aria-pressed') === 'true') return;\n    box.querySelectorAll('button[data-sort]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));\n    sort(btn.dataset.sort);\n  };\n  box.addEventListener('click', onClick);\n  return () => {\n    box.removeEventListener('click', onClick);\n    list.querySelectorAll('li').forEach((r) => r.getAnimations().forEach((a) => a.cancel()));\n  };\n}\n"
       }
     },
     {
