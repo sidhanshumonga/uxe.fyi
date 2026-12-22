@@ -115,7 +115,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
           <div
             className="mono"
             style={{
-              fontSize: 11,
+              fontSize: 'var(--text-meta)',
               color: 'var(--muted)',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
@@ -165,7 +165,7 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({
                   <span style={{ color: verbColor[a.kind] }}>{a.what}</span>
                 </div>
               </div>
-              <span className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
+              <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)' }}>
                 <When iso={a.date} />
               </span>
             </a>

@@ -8,17 +8,28 @@ const SkeletonDemo = () => {
   const [mode, setMode] = useState('skeleton');
   const [loading, setLoading] = useState(true);
 
-  const reset = () => {
-    setLoading(true);
-    const t = setTimeout(() => setLoading(false), 1400);
-    return t;
-  };
-
   useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let interval: number | undefined;
+    let timeout: number | undefined;
+    function reset() {
+      setLoading(true);
+      clearTimeout(timeout);
+      timeout = window.setTimeout(() => setLoading(false), 1400);
+    }
+    function sync() {
+      clearInterval(interval);
+      if (!media.matches) interval = window.setInterval(reset, 3200);
+    }
     reset();
-    const interval = setInterval(reset, 3200);
-    return () => clearInterval(interval);
-  }, []);
+    sync();
+    media.addEventListener('change', sync);
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+      media.removeEventListener('change', sync);
+    };
+  }, [mode]);
 
   return (
     <DemoFrame
@@ -117,7 +128,7 @@ const SkeletonDemo = () => {
                 </div>
                 <div>
                   <div style={{ fontSize: 13.5, fontWeight: 500 }}>{r.s}</div>
-                  <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
+                  <div className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
                     {r.t}
                   </div>
                 </div>

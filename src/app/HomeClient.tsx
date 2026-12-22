@@ -151,7 +151,7 @@ function HeroSidePanel() {
       height: 320,
       overflow: 'hidden',
     }}>
-      <div className="mono" style={{ fontSize: 10.5, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>
+      <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>
         what UXE looks at
       </div>
 
@@ -193,7 +193,7 @@ function HeroSidePanel() {
             }}>
               <div style={{ width: 4, height: 4, borderRadius: 2, background: 'var(--accent)' }} />
               <span style={{ color: 'var(--ink)' }}>{r.l}</span>
-              <span className="mono" style={{ fontSize: 11, color: 'var(--muted)', marginLeft: 'auto' }}>{r.t}</span>
+              <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)', marginLeft: 'auto' }}>{r.t}</span>
             </div>
           ))}
         </div>
@@ -234,7 +234,7 @@ function HeroSidePanel() {
           position: 'absolute',
           left: 22,
           top: 18,
-          fontSize: 10.5,
+          fontSize: 'var(--text-meta)',
           background: 'var(--accent)',
           color: 'var(--accent-ink)',
           padding: '3px 6px',
@@ -250,7 +250,7 @@ function HeroSidePanel() {
         position: 'absolute',
         bottom: 12,
         right: 14,
-        fontSize: 10,
+        fontSize: 'var(--text-meta)',
         color: 'var(--muted)',
         letterSpacing: '0.08em',
       }}>
@@ -289,10 +289,9 @@ function Ticker() {
       whiteSpace: 'nowrap',
       background: 'var(--bg-2)',
     }}>
-      <div style={{
+      <div className="home-ticker" style={{
         display: 'inline-flex',
         gap: 36,
-        animation: 'tick 48s linear infinite',
         whiteSpace: 'nowrap',
       }}>
         {list.map((t, i) => (
@@ -349,16 +348,18 @@ function RoleMap() {
         </svg>
 
         {/* Axes Labels */}
-        <div className="mono" style={{ position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)', fontSize: 10, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>↑ Closer to design</div>
-        <div className="mono" style={{ position: 'absolute', bottom: 8, left: '50%', transform: 'translateX(-50%)', fontSize: 10, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>↓ Closer to engineering</div>
-        <div className="mono" style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%) rotate(-90deg)', transformOrigin: 'left top', fontSize: 10, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>← Implementation</div>
-        <div className="mono" style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%) rotate(90deg)', transformOrigin: 'right top', fontSize: 10, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>Product →</div>
+        <div className="mono" style={{ position: 'absolute', top: 8, left: '50%', transform: 'translateX(-50%)', fontSize: 'var(--text-meta)', color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>↑ Closer to design</div>
+        <div className="mono" style={{ position: 'absolute', bottom: 8, left: '50%', transform: 'translateX(-50%)', fontSize: 'var(--text-meta)', color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>↓ Closer to engineering</div>
+        <div className="mono" style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%) rotate(-90deg)', transformOrigin: 'left top', fontSize: 'var(--text-meta)', color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>← Implementation</div>
+        <div className="mono" style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%) rotate(90deg)', transformOrigin: 'right top', fontSize: 'var(--text-meta)', color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>Product →</div>
 
         {/* Nodes */}
         {ROLES.map((r) => {
           const isActive = r.id === active;
           return (
             <button key={r.id}
+              className="role-node"
+              aria-pressed={isActive}
               onMouseEnter={() => setActive(r.id)}
               onClick={() => setActive(r.id)}
               style={{
@@ -382,11 +383,11 @@ function RoleMap() {
               }} />
               <div className="mono" style={{
                 position: 'absolute',
-                top: '120%',
+                top: '78%',
                 left: '50%',
                 transform: 'translateX(-50%)',
                 whiteSpace: 'nowrap',
-                fontSize: 11,
+                fontSize: 'var(--text-meta)',
                 color: isActive ? 'var(--ink)' : 'var(--ink-dim)',
                 fontWeight: isActive ? 600 : 500,
                 marginTop: 4,
@@ -415,7 +416,7 @@ function RoleMap() {
             }}>{s}</span>
           ))}
         </div>
-        <div className="mono dim" style={{ fontSize: 11.5, marginTop: 18, letterSpacing: 0 }}>
+        <div className="mono dim" style={{ fontSize: 'var(--text-meta)', marginTop: 18, letterSpacing: 0 }}>
           Hover other roles to compare →
         </div>
       </div>
@@ -457,6 +458,8 @@ function TransitionsSection({ bridges }: { bridges: HomeBridge[] }) {
             return (
               <div key={i} style={{ borderTop: i ? '1px solid var(--border)' : 0 }}>
                 <button onClick={() => setOpen(isOpen ? -1 : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`roadmap-panel-${i}`}
                   className="row-transition"
                   style={{
                     width: '100%',
@@ -480,18 +483,14 @@ function TransitionsSection({ bridges }: { bridges: HomeBridge[] }) {
                       <span className="serif-italic" style={{ color: 'var(--accent)', margin: '0 14px' }}>→</span>
                       <span>UX Engineer</span>
                     </div>
-                    <div className="mono" style={{ fontSize: 11.5, color: 'var(--muted)', marginTop: 4, letterSpacing: 0 }}>{t.note}</div>
+                    <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)', marginTop: 4, letterSpacing: 0 }}>{t.note}</div>
                   </div>
-                  <div className="mono" style={{ fontSize: 11.5, color: 'var(--ink-dim)' }}>{t.time}</div>
+                  <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--ink-dim)' }}>{t.time}</div>
                   <div style={{ color: 'var(--ink-dim)', transition: 'transform 220ms', transform: isOpen ? 'rotate(180deg)' : 'none' }}>
                     <Icon name="chev" size={18} />
                   </div>
                 </button>
-                <div style={{
-                  maxHeight: isOpen ? 240 : 0,
-                  overflow: 'hidden',
-                  transition: 'max-height 380ms cubic-bezier(0.2,0.7,0.2,1)',
-                }}>
+                <div id={`roadmap-panel-${i}`} hidden={!isOpen}>
                   <div className="row-transition-detail">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 0, flexWrap: 'wrap', marginBottom: 16 }}>
                       {t.steps.map((s, j) => (
@@ -503,7 +502,7 @@ function TransitionsSection({ bridges }: { bridges: HomeBridge[] }) {
                             borderRadius: 8,
                             fontSize: 13,
                           }}>
-                            <span className="mono" style={{ color: 'var(--accent)', fontSize: 11, marginRight: 8 }}>{String(j + 1).padStart(2, '0')}</span>
+                            <span className="mono" style={{ color: 'var(--accent)', fontSize: 'var(--text-meta)', marginRight: 8 }}>{String(j + 1).padStart(2, '0')}</span>
                             {s}
                           </div>
                           {j < t.steps.length - 1 && (
@@ -566,7 +565,7 @@ function ThinkingSection({ essays }: { essays: HomeEssay[] }) {
                 position: 'relative',
               }}>
               <span className="mono" style={{ fontSize: 12, color: 'var(--muted)', letterSpacing: 0 }}>{t.num}</span>
-              <span className="mono" style={{ fontSize: 10.5, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t.kicker}</span>
+              <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t.kicker}</span>
               <span className="display" style={{
                 fontSize: 'clamp(22px, 2.8vw, 32px)',
                 fontWeight: 500,
@@ -610,7 +609,7 @@ function BreakdownsSection() {
         </div>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
           gridAutoRows: '1fr',
           gap: 14,
         }}>
@@ -674,7 +673,7 @@ function CommunitySection({ community, activity }: { community: HomeCommunity; a
                   <div className="display" style={{ fontSize: 'clamp(34px, 4vw, 56px)', fontWeight: 500, letterSpacing: '-0.04em', lineHeight: 1 }}>
                     {s.n}
                   </div>
-                  <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6, letterSpacing: 0 }}>{s.l}</div>
+                  <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)', marginTop: 6, letterSpacing: 0 }}>{s.l}</div>
                 </div>
               ))}
             </div>
@@ -686,7 +685,7 @@ function CommunitySection({ community, activity }: { community: HomeCommunity; a
               background: 'var(--surface)',
               flex: 1,
             }}>
-              <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 16 }}>The crew, so far</div>
+              <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 16 }}>The crew, so far</div>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 14 }}>
                 {(community.contributors.length ? community.contributors : [{ login: 'sidhanshumonga', avatar: '' }]).map((c, i) => (
                   <div key={c.login} style={{ marginLeft: i ? -8 : 0 }} title={`@${c.login}`}>

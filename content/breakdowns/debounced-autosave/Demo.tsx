@@ -65,10 +65,10 @@ const AutosaveDemo = () => {
           value={text}
           onChange={(e) => change(e.target.value)}
           rows={3}
-          style={{ width: '100%', resize: 'none', padding: '10px 12px', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 9, color: 'var(--ink)', font: 'inherit', fontSize: 14, lineHeight: 1.5 }}
+          style={{ width: '100%', resize: 'none', padding: '10px 12px', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 9, color: 'var(--ink)', font: 'inherit', fontSize: 16, lineHeight: 1.5 }}
         ></textarea>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, minHeight: 30 }}>
-          <span role="status" className="mono" style={{ fontSize: 11, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+          <span role="status" className="mono" style={{ fontSize: 12, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 7 }}>
             <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 3, background: dot, transition: 'background 200ms' }}></span>
             {label}
           </span>

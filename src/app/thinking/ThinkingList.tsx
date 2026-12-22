@@ -61,7 +61,7 @@ export function ThinkingList({ published, wishlist }: { published: PublishedRow[
         {pub.map((e) => (
           <Link key={e.slug} href={`/thinking/${e.slug}`} className="row-essay essay-published" style={{ borderBottom: '1px solid var(--border)' }}>
             <span className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>{pad(published.indexOf(e) + 1)}</span>
-            <span className="mono" style={{ fontSize: '10.5px', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{e.tags[0]}</span>
+            <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{e.tags[0]}</span>
             <span className="display" style={{ fontSize: 'clamp(20px, 2.4vw, 28px)', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)' }}>{e.title}</span>
             <span style={{ fontSize: 13.5, color: 'var(--ink-dim)', lineHeight: 1.5 }}>{e.description}</span>
             {e.draft ? <span className="draft-pill">in review</span> : <span className="pub-meta">{e.readingMinutes} min · {e.by}</span>}
@@ -78,7 +78,7 @@ export function ThinkingList({ published, wishlist }: { published: PublishedRow[
             style={{ borderBottom: '1px dashed var(--border)' }}
           >
             <span className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>{pad(published.length + wishlist.indexOf(e) + 1)}</span>
-            <span className="mono" style={{ fontSize: '10.5px', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{e.kicker}</span>
+            <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{e.kicker}</span>
             <span className="display" style={{ fontSize: 'clamp(20px, 2.4vw, 28px)', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink-dim)' }}>{e.t}</span>
             <span style={{ fontSize: 13.5, color: 'var(--muted)', lineHeight: 1.5 }}>{e.d}</span>
             <span className="draft-pill">drafting</span>

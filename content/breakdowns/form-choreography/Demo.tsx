@@ -6,10 +6,11 @@ import { Icon } from '@/components/Icon';
 
 // ── Demo: Form choreography ───────────────────────────────────────────────
 const FormDemo = () => {
+  const id = React.useId();
   const [v, setV] = useState('');
   const [touched, setTouched] = useState(false);
   const ok = v.includes('@') && v.includes('.') && v.length > 5;
-  const showErr = touched && v && !ok;
+  const showErr = touched && !!v && !ok;
 
   return (
     <DemoFrame
@@ -18,14 +19,18 @@ const FormDemo = () => {
       tags={['feedback', 'a11y']}
       desc="Don't yell at the user the moment they start typing. Validate on blur, recover on input. Errors should arrive softly and leave the second they're resolved."
       controls={
-        <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
-          {touched ? (ok ? '✓ valid · saved on blur' : v ? 'soft warning' : 'pristine') : 'untouched'}
+        <div className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
+          {touched ? (ok ? '✓ valid' : v ? 'soft warning' : 'pristine') : 'untouched'}
         </div>
       }
     >
-      <label style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>email</label>
+      <label htmlFor={id} style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>email</label>
       <div style={{ position: 'relative', marginTop: 6 }}>
         <input
+          id={id}
+          type="email"
+          aria-invalid={showErr}
+          aria-describedby={showErr ? id + '-error' : undefined}
           value={v}
           onChange={(e) => setV(e.target.value)}
           onBlur={() => setTouched(true)}
@@ -37,9 +42,8 @@ const FormDemo = () => {
             border: `1px solid ${showErr ? 'var(--warn)' : ok && touched ? 'var(--accent)' : 'var(--border)'}`,
             borderRadius: 9,
             color: 'var(--ink)',
-            outline: 0,
             font: 'inherit',
-            fontSize: 14,
+            fontSize: 16,
             transition: 'border-color 200ms',
           }}
         />
@@ -56,17 +60,8 @@ const FormDemo = () => {
           {showErr ? <Icon name="close" size={14} /> : <Icon name="check" size={14} />}
         </div>
       </div>
-      <div
-        style={{
-          height: showErr ? 22 : 0,
-          overflow: 'hidden',
-          transition: 'height 220ms',
-          marginTop: showErr ? 6 : 0,
-        }}
-      >
-        <div className="mono" style={{ fontSize: 11, color: 'var(--warn)' }}>
-          that doesn't look like an email — try again
-        </div>
+      <div id={id + '-error'} role="status" className="mono" style={{ fontSize: 12, color: 'var(--warn)', marginTop: showErr ? 6 : 0 }}>
+        {showErr && 'Use an email like name@example.com.'}
       </div>
     </DemoFrame>
   );

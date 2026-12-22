@@ -53,7 +53,7 @@ export function RoadmapTabs({ roadmaps }: { roadmaps: RoadmapTab[] }) {
           >
             <Icon name={rm.icon} size={14} />
             {rm.from} → UXE
-            <span className="mono" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.7 }}>
+            <span className="mono" style={{ fontSize: 'var(--text-meta)', textTransform: 'uppercase', letterSpacing: '0.06em', opacity: 0.7 }}>
               {rm.final ? 'final' : 'draft'}
             </span>
           </button>
@@ -68,7 +68,7 @@ export function RoadmapTabs({ roadmaps }: { roadmaps: RoadmapTab[] }) {
             style={{ padding: 22, gap: 14, position: 'relative', display: 'flex', flexDirection: 'column' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-              <span className="mono" style={{ fontSize: 11, color: 'var(--accent)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+              <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--accent)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                 Phase {i + 1}
               </span>
               {r.final ? <span className="pub-pill">final</span> : <span className="draft-pill">draft</span>}
@@ -87,7 +87,7 @@ export function RoadmapTabs({ roadmaps }: { roadmaps: RoadmapTab[] }) {
                 </li>
               ))}
             </ul>
-            <div className="mono" style={{ fontSize: 10.5, color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
+            <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 6, marginTop: 'auto' }}>
               {p.weeks}
             </div>
           </div>

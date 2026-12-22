@@ -66,6 +66,7 @@ const HoverIntentDemo = () => {
             <button
               key={p.n}
               type="button"
+              aria-label={p.n}
               aria-describedby={open === i ? `hover-intent-tip-${i}` : undefined}
               onMouseEnter={() => enter(i)}
               onFocus={() => { clear(); setOpen(i); warm.current = true; }}
@@ -77,16 +78,16 @@ const HoverIntentDemo = () => {
                 <div
                   id={`hover-intent-tip-${i}`}
                   role="tooltip"
-                  style={{ position: 'absolute', bottom: 'calc(100% + 6px)', left: '50%', transform: 'translateX(-50%)', background: 'var(--ink)', color: 'var(--bg)', borderRadius: 8, padding: '7px 10px', whiteSpace: 'nowrap', pointerEvents: 'none', zIndex: 2, textAlign: 'left' }}
+                  style={{ position: 'absolute', bottom: 'calc(100% + 6px)', left: i === PEOPLE.length - 1 ? undefined : i === 0 ? 0 : '50%', right: i === PEOPLE.length - 1 ? 0 : undefined, transform: i > 0 && i < PEOPLE.length - 1 ? 'translateX(-50%)' : undefined, background: 'var(--ink)', color: 'var(--bg)', borderRadius: 8, padding: '7px 10px', whiteSpace: 'nowrap', pointerEvents: 'none', zIndex: 2, textAlign: 'left' }}
                 >
                   <div style={{ fontSize: 12.5, fontWeight: 600 }}>{p.n}</div>
-                  <div className="mono" style={{ fontSize: 10, opacity: 0.7 }}>{p.r}</div>
+                  <div className="mono" style={{ fontSize: 12, opacity: 0.7 }}>{p.r}</div>
                 </div>
               )}
             </button>
           ))}
         </div>
-        <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>sweep the cursor across the row</div>
+        <div className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>sweep the cursor across the row</div>
       </div>
     </DemoFrame>
   );

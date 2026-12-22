@@ -49,3 +49,4 @@ jobs:
           trap 'kill "$pid" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:38127/ -o /dev/null
           node scripts/check-headers.mjs
+          node scripts/test-interactions.mjs

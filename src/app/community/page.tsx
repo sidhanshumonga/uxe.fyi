@@ -49,7 +49,7 @@ export default async function CommunityPage() {
                   href={w.href}
                   {...(w.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   className="mono"
-                  style={{ fontSize: '11.5px', color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  style={{ fontSize: 'var(--text-action)', minHeight: 36, color: 'var(--ink)', display: 'inline-flex', alignItems: 'center', gap: 6 }}
                 >
                   <Icon name="github" size={12} />
                   {w.cta} →
@@ -99,10 +99,10 @@ export default async function CommunityPage() {
                     <Avatar a={{ i: c.name[0].toUpperCase(), c: 'var(--accent)', url: c.avatarUrl }} size={34} />
                     <div style={{ flex: '1 1 140px', minWidth: 0 }}>
                       <div style={{ fontSize: 15, fontWeight: 500 }}>{info?.name ?? c.name}</div>
-                      <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>@{c.name} · {role}</div>
+                      <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)' }}>@{c.name} · {role}</div>
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--ink-dim)', flex: '1 1 120px' }}>{info?.focus ?? ''}</div>
-                    <div className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
+                    <div className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)' }}>
                       {c.contributions ? `${c.contributions} commit${c.contributions === 1 ? '' : 's'}` : ''}
                     </div>
                   </a>

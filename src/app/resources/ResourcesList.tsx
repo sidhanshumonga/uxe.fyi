@@ -32,6 +32,7 @@ export function ResourcesList({ reviewed }: { reviewed: Record<string, WrittenRe
             {kinds.map((k) => (
               <button
                 key={k}
+                aria-pressed={filter === k}
                 onClick={() => setFilter(k)}
                 style={{
                   padding: '6px 12px',
@@ -58,7 +59,7 @@ export function ResourcesList({ reviewed }: { reviewed: Record<string, WrittenRe
               <Link key={i} href={`/resources/${rv.slug}`} className="card hov pub-card" style={{ minHeight: 180 }}>
                 {rv.cover && <CardCover src={rv.cover} title={r.t} book={r.kind === 'book'} />}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="mono" style={{ fontSize: 10.5, color: KIND_COLOR[r.kind], textTransform: 'uppercase', letterSpacing: '0.1em' }}>{KIND_LABEL[r.kind]}</span>
+                  <span className="mono" style={{ fontSize: 'var(--text-meta)', color: KIND_COLOR[r.kind], textTransform: 'uppercase', letterSpacing: '0.1em' }}>{KIND_LABEL[r.kind]}</span>
                   {rv.draft ? <span className="draft-pill">in review</span> : <span className="pub-pill">reviewed</span>}
                 </div>
                 <div style={{ fontSize: 17, fontWeight: 500, lineHeight: 1.2 }}>{r.t}</div>
@@ -79,7 +80,7 @@ export function ResourcesList({ reviewed }: { reviewed: Record<string, WrittenRe
                   <span
                     className="mono"
                     style={{
-                      fontSize: '10.5px',
+                      fontSize: 'var(--text-meta)',
                       color: KIND_COLOR[r.kind],
                       textTransform: 'uppercase',
                       letterSpacing: '0.1em',

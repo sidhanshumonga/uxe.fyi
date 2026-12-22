@@ -54,13 +54,12 @@ export function SkillsGallery({ items }: { items: GalleryItem[] }) {
   return (
     <>
       <div className="sk-toolbar">
-        <div className="sk-chips" role="tablist" aria-label="Category">
+        <div className="sk-chips" role="group" aria-label="Category">
           {(['all', ...Object.keys(CATEGORY_LABELS)] as const).map((c) => (
             <button
               key={c}
               type="button"
-              role="tab"
-              aria-selected={cat === c}
+              aria-pressed={cat === c}
               className={`sk-chip${cat === c ? ' on' : ''}`}
               onClick={() => pick(c as Category | 'all')}
             >
@@ -98,7 +97,7 @@ export function SkillsGallery({ items }: { items: GalleryItem[] }) {
           ))}
         </div>
       ) : (
-        <p className="dim sk-empty">Nothing matches “{q}”. Try a moment instead of an effect, like “delete” or “loading”.</p>
+        <p role="status" className="dim sk-empty">Nothing matches “{q}”. Try a moment instead of an effect, like “delete” or “loading”.</p>
       )}
     </>
   );

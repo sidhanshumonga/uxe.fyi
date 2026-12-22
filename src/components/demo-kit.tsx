@@ -21,6 +21,8 @@ export const Segmented: React.FC<SegmentedProps> = ({ value, onChange, options }
   <div
     style={{
       display: 'inline-flex',
+      flexWrap: 'wrap',
+      maxWidth: '100%',
       padding: 2,
       background: 'var(--surface-2)',
       borderRadius: 7,
@@ -30,18 +32,21 @@ export const Segmented: React.FC<SegmentedProps> = ({ value, onChange, options }
     {options.map((o) => (
       <button
         key={o.id}
+        type="button"
+        aria-pressed={value === o.id}
         onClick={() => onChange(o.id)}
         style={{
           appearance: 'none',
-          padding: '4px 9px',
-          fontSize: 11,
+          padding: '5px 7px',
+          minHeight: 34,
+          fontSize: 12,
           fontFamily: 'var(--font-mono)',
           borderRadius: 5,
           border: 0,
           background: value === o.id ? 'var(--ink)' : 'transparent',
           color: value === o.id ? 'var(--bg)' : 'var(--ink-dim)',
           cursor: 'pointer',
-          transition: 'all 140ms',
+          transition: 'background-color 140ms, color 140ms',
         }}
       >
         {o.label}
@@ -69,6 +74,7 @@ export const DemoFrame: React.FC<DemoFrameProps> = ({
   children,
 }) => (
   <div
+    className="demo-frame"
     style={{
       display: 'flex',
       flexDirection: 'column',
@@ -87,7 +93,7 @@ export const DemoFrame: React.FC<DemoFrameProps> = ({
           <div
             className="mono"
             style={{
-              fontSize: '10.5px',
+              fontSize: 12,
               color: 'var(--accent)',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
@@ -104,19 +110,18 @@ export const DemoFrame: React.FC<DemoFrameProps> = ({
       <div style={{ fontSize: '13.5px', color: 'var(--ink-dim)', lineHeight: 1.5 }}>{desc}</div>
     </div>
     <div style={{ padding: '20px', background: 'var(--bg)', flex: 1 }}>{children}</div>
-    {/* Fixed-height footer (context/breakdowns.jsx): tags fade out instead of
-        wrapping, so every card in a row lines up. */}
+    {/* Controls wrap when the available width is narrower than the options. */}
     <div
       style={{
-        height: 52,
+        minHeight: 56,
         flex: 'none',
-        padding: '0 16px',
+        padding: '8px 12px',
         borderTop: '1px solid var(--border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         background: 'var(--bg-2)',
-        gap: 12,
+        gap: 6,
       }}
     >
       <div
@@ -132,12 +137,12 @@ export const DemoFrame: React.FC<DemoFrameProps> = ({
         }}
       >
         {tags.map((t) => (
-          <span key={t} className="mono" style={{ fontSize: '10px', color: 'var(--muted)', letterSpacing: 0 }}>
+          <span key={t} className="mono" style={{ fontSize: 12, color: 'var(--muted)', letterSpacing: 0 }}>
             #{t}
           </span>
         ))}
       </div>
-      <div style={{ flex: 'none' }}>{controls}</div>
+      <div style={{ flex: 'none', maxWidth: 'calc(100% - 6px)' }}>{controls}</div>
     </div>
   </div>
 );

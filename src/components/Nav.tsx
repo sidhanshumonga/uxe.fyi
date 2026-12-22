@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import './mobile-drawer.css';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from './Icon';
@@ -26,9 +27,20 @@ export default function Nav() {
   const [stars, setStars] = useState<number | null>(null);
   const coffeeUrl = "https://buymeacoffee.com/sidhanshu";
 
-  // Close mobile menu on route change
+  const drawer = useRef<HTMLDialogElement>(null);
+
+  // Back/forward navigation and resizing can happen without clicking a link.
   useEffect(() => {
-    setMobileMenuOpen(false);
+    const wide = window.matchMedia('(max-width: 1280px)');
+    const closeOnDesktop = () => {
+      if (!wide.matches) drawer.current?.close();
+    };
+    wide.addEventListener('change', closeOnDesktop);
+    return () => wide.removeEventListener('change', closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    drawer.current?.close();
   }, [pathname]);
 
   // Fetch GitHub stars on mount
@@ -94,7 +106,14 @@ export default function Nav() {
           {/* Mobile Menu Toggle Button */}
           <button
             className="icon-btn mobile-menu-toggle"
-            onClick={() => setMobileMenuOpen(prev => !prev)}
+            aria-controls="mobile-navigation"
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              // Remember the opener even in browsers that don't focus clicked buttons.
+              event.currentTarget.focus({ preventScroll: true });
+              drawer.current?.showModal();
+              setMobileMenuOpen(true);
+            }}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -104,31 +123,55 @@ export default function Nav() {
       </div>
 
       {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer fade-in">
-          <div className="mobile-drawer-links">
-            {NAV_ITEMS.map((item) => {
-              const isActive = item.path === '/' ? pathname === '/' : pathname === item.path || pathname.startsWith(item.path + '/');
-              return (
-                <Link
-                  key={item.path}
-                  className={`mobile-drawer-link ${isActive ? 'active' : ''}`}
-                  href={item.path}
-                >
-                  {item.label}
-                  {isActive && <span className="active-dot"></span>}
-                </Link>
-              );
-            })}
-          </div>
-          <div className="mobile-drawer-footer">
-            <a className="mobile-drawer-gh" href="https://github.com/sidhanshumonga/uxe.fyi" target="_blank" rel="noopener noreferrer">
-              <Icon name="github" size={14} />
-              <span>Star on GitHub</span>
-            </a>
-          </div>
+      <dialog
+        ref={drawer}
+        id="mobile-navigation"
+        className="mobile-drawer"
+        aria-label="Site navigation"
+        onClose={() => setMobileMenuOpen(false)}
+        onKeyDown={(event) => {
+          if (event.key !== 'Tab') return;
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>('button, a[href]');
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          if (event.target === (event.shiftKey ? first : last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          }
+        }}
+      >
+        <button
+          type="button"
+          className="icon-btn mobile-drawer-close"
+          aria-label="Close navigation menu"
+          onClick={() => drawer.current?.close()}
+        >
+          <Icon name="close" size={18} />
+        </button>
+        <div className="mobile-drawer-links">
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.path === '/' ? pathname === '/' : pathname === item.path || pathname.startsWith(item.path + '/');
+            return (
+              <Link
+                key={item.path}
+                className={`mobile-drawer-link ${isActive ? 'active' : ''}`}
+                aria-current={pathname === item.path ? 'page' : undefined}
+                onClick={() => drawer.current?.close()}
+                href={item.path}
+              >
+                {item.label}
+                {isActive && <span className="active-dot"></span>}
+              </Link>
+            );
+          })}
         </div>
-      )}
+        <div className="mobile-drawer-footer">
+          <a className="mobile-drawer-gh" onClick={() => drawer.current?.close()} href="https://github.com/sidhanshumonga/uxe.fyi" target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={14} />
+            <span>Star on GitHub</span>
+          </a>
+        </div>
+      </dialog>
     </nav>
   );
 }

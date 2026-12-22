@@ -95,7 +95,7 @@ export function BreakdownsList({ live, queue }: { live: BreakdownCard[]; queue: 
             {queuedFiltered.map((b) => (
               <a key={b.t} href={b.issue ? `https://github.com/sidhanshumonga/uxe.fyi/issues/${b.issue}` : PROPOSE_URL} target="_blank" rel="noopener noreferrer" className="card hov" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 18 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <span className="mono" style={{ fontSize: '10.5px', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  <span className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     {b.kicker}
                   </span>
                   <Icon name="github" size={12} />
@@ -104,7 +104,7 @@ export function BreakdownsList({ live, queue }: { live: BreakdownCard[]; queue: 
                 <div className="serif-italic" style={{ fontSize: 13, color: 'var(--ink-dim)' }}>seen in {b.who}</div>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 4 }}>
                   {b.tags.map((t) => (
-                    <span key={t} className="mono" style={{ fontSize: '10.5px', color: 'var(--muted)' }}>#{t}</span>
+                    <span key={t} className="mono" style={{ fontSize: 'var(--text-meta)', color: 'var(--muted)' }}>#{t}</span>
                   ))}
                 </div>
               </a>
