@@ -1,0 +1,104 @@
+[
+  {
+    "fixture": "bad",
+    "version": "ui-feel/1",
+    "viewport": "390x844",
+    "cpu": 4,
+    "tabs": 40,
+    "points": 3,
+    "score": 43,
+    "runs": [
+      43,
+      43,
+      43
+    ],
+    "rows": [
+      {
+        "name": "Keyboard",
+        "level": "fail",
+        "points": 0
+      },
+      {
+        "name": "Names",
+        "level": "fail",
+        "points": 0
+      },
+      {
+        "name": "Target size",
+        "level": "warn",
+        "points": 0.5
+      },
+      {
+        "name": "Layout",
+        "level": "fail",
+        "points": 0
+      },
+      {
+        "name": "Layout shift",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Main thread",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Reduced motion",
+        "level": "warn",
+        "points": 0.5
+      }
+    ]
+  },
+  {
+    "fixture": "good",
+    "version": "ui-feel/1",
+    "viewport": "390x844",
+    "cpu": 4,
+    "tabs": 40,
+    "points": 7,
+    "score": 100,
+    "runs": [
+      100,
+      100,
+      100
+    ],
+    "rows": [
+      {
+        "name": "Keyboard",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Names",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Target size",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Layout",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Layout shift",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Main thread",
+        "level": "pass",
+        "points": 1
+      },
+      {
+        "name": "Reduced motion",
+        "level": "pass",
+        "points": 1
+      }
+    ]
+  }
+]
