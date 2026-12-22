@@ -24,7 +24,6 @@ export function Preview({ snippet, title, reduce = false, durationMs = null, pla
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [near, setNear] = useState(!lazy);
-  const [ready, setReady] = useState(false);
   // srcdoc is built once per snippet; settings travel as messages, so they never reload the frame.
   const srcdoc = useMemo(() => buildSrcdoc(snippet), [snippet]);
 
@@ -35,16 +34,16 @@ export function Preview({ snippet, title, reduce = false, durationMs = null, pla
     return () => io.disconnect();
   }, [lazy]);
 
-  useEffect(() => { if (!near) setReady(false); }, [near]);
-
+  // A server-rendered iframe can finish loading before hydration attaches onLoad.
+  // Send changes immediately, and use onLoad below for frames still loading.
   const post = (msg: object) => frame.current?.contentWindow?.postMessage(msg, '*');
 
-  useEffect(() => { if (ready) post({ type: 'ux-reduce', on: reduce }); }, [reduce]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (ready) post({ type: 'ux-dur', ms: durationMs }); }, [durationMs]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (ready && playKey) post({ type: 'ux-play' }); }, [playKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { post({ type: 'ux-reduce', on: reduce }); }, [reduce]);
+  useEffect(() => { post({ type: 'ux-dur', ms: durationMs }); }, [durationMs]);
+  useEffect(() => { if (playKey) post({ type: 'ux-play' }); }, [playKey]);
 
-  // One-shot animations replay when the pointer or keyboard focus arrives; loops just keep running.
-  const replay = snippet.trigger === 'loop' ? undefined : () => post({ type: 'ux-play' });
+  // Only gallery tiles auto-replay. Preserve focus and user input on detail pages.
+  const replay = !lazy || snippet.trigger === 'loop' ? undefined : () => post({ type: 'ux-play' });
 
   return (
     <div ref={box} className={`sk-preview ${className ?? ''}`} onPointerEnter={replay} onFocus={replay}>
@@ -55,9 +54,8 @@ export function Preview({ snippet, title, reduce = false, durationMs = null, pla
           srcDoc={srcdoc}
           sandbox="allow-scripts"
           loading="lazy"
-          tabIndex={-1}
+          tabIndex={lazy ? -1 : undefined}
           onLoad={() => {
-            setReady(true);
             // Settings may have changed before the frame existed.
             if (durationMs) post({ type: 'ux-dur', ms: durationMs });
             if (reduce) post({ type: 'ux-reduce', on: true });
