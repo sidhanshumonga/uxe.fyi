@@ -107,7 +107,7 @@ const RubberBandDemo = () => {
             }}
           ></div>
         </div>
-        <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', textAlign: 'center' }}>drag the block past either edge</div>
+        <div className="mono" style={{ fontSize: 12, color: 'var(--muted)', textAlign: 'center' }}>drag the block past either edge</div>
       </div>
       <style>{'@media (prefers-reduced-motion: reduce){[aria-label="Draggable block"]{transition:none!important}}'}</style>
     </DemoFrame>

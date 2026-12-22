@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+
+const baseURL = process.env.TEST_ORIGIN || 'http://127.0.0.1:38127'
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await browser.newPage({
+    baseURL, viewport: { width: 320, height: 720 }, isMobile: true,
+    hasTouch: true, reducedMotion: 'reduce'
+  })
+  page.setDefaultTimeout(8000)
+  const find = selector => page.locator(selector).first()
+  const focused = selector => page.waitForSelector(selector + ':focus')
+  const menu = find('.mobile-menu-toggle')
+  const drawer = find('.mobile-drawer')
+  await page.addInitScript(() => {
+    window.loops = []
+    document.addEventListener('animationstart', event => {
+      if (getComputedStyle(event.target).animationIterationCount === 'infinite')
+        window.loops.push(event.animationName)
+    })
+  })
+  for (const path of ['/', '/explore', '/learning', '/resources', '/roadmaps', '/thinking',
+    '/skills', '/agent-skills', '/community', '/breakdowns']) {
+    await page.goto(path)
+    await menu.tap()
+    await focused('.mobile-drawer-close')
+    await page.keyboard.press('Shift+Tab')
+    await focused('.mobile-drawer-gh')
+    await page.keyboard.press('Tab')
+    await focused('.mobile-drawer-close')
+    await page.keyboard.press('Escape')
+    await focused('.mobile-menu-toggle')
+    await menu.tap()
+    await drawer.locator(`a[href="${path}"]`).tap()
+    await drawer.waitFor({ state: 'hidden' })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, path)
+    if (path === '/') {
+      const role = find('.role-node[aria-pressed=false]')
+      const node = await role.elementHandle()
+      await node.tap()
+      assert.equal(await node.getAttribute('aria-pressed'), 'true')
+      const toggle = find('button[aria-controls^=roadmap-panel]')
+      const panel = find('#' + await toggle.getAttribute('aria-controls'))
+      for (let i = 0; i < 2; i++) {
+        const open = await panel.isVisible()
+        await toggle.tap()
+        await panel.waitFor({ state: open ? 'hidden' : 'visible' })
+        assert.equal(await toggle.getAttribute('aria-expanded'), String(!open))
+      }
+    }
+    if (['/skills', '/resources', '/learning'].includes(path)) {
+      const filter = await find('main button[aria-pressed=false]').elementHandle()
+      await filter.tap()
+      assert.equal(await filter.getAttribute('aria-pressed'), 'true')
+    }
+    if (path === '/skills') {
+      const search = find('input[type=search]')
+      await search.fill('no-such-animation')
+      await page.getByRole('status').filter({ hasText: 'Nothing matches' }).waitFor()
+    }
+    for (const field of await page.locator('input:visible:not([type=checkbox]):not([type=range]),textarea:visible').all()) {
+      assert.ok(await field.evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 16 &&
+        (el.labels?.length || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'))), path)
+    }
+    assert.deepEqual(await page.evaluate(() => window.loops), [], path)
+    console.log('Passed', path)
+  }
+  await menu.tap()
+  await drawer.locator('a[href="/explore"]').tap()
+  await page.waitForURL('**/explore')
+  await drawer.waitFor({ state: 'hidden' })
+} finally {
+  await browser.close()
+}

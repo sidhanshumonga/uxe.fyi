@@ -42,6 +42,9 @@ const OptimisticDemo = () => {
       }
     >
       <button
+        type="button"
+        aria-label="Like"
+        aria-pressed={liked}
         onClick={onClick}
         disabled={pending}
         style={{
@@ -86,7 +89,7 @@ const OptimisticDemo = () => {
         </div>
         <div>
           <div style={{ fontSize: 14, fontWeight: 500 }}>{liked ? 'Liked' : 'Like'}</div>
-          <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
+          <div className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
             {count.toLocaleString()} {pending && '· saving…'}
           </div>
         </div>

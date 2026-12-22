@@ -28,7 +28,7 @@ export const DraftCard: React.FC<DraftCardProps> = ({
           <span
             className="mono"
             style={{
-              fontSize: '10.5px',
+              fontSize: 'var(--text-meta)',
               color: 'var(--muted)',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',

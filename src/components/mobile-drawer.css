@@ -1,0 +1,29 @@
+/* The shared drawer layout uses display:flex. Keep closed dialogs hidden. */
+dialog.mobile-drawer:not([open]) { display: none; }
+
+html:has(dialog.mobile-drawer[open]) { overflow: hidden; }
+
+dialog.mobile-drawer {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 12px 20px max(24px, env(safe-area-inset-bottom));
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.mobile-drawer .mobile-drawer-close {
+  min-width: 44px;
+  min-height: 44px;
+  align-self: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.mobile-drawer { animation: none; }
+  .mobile-drawer-link { transition: none; }
+}

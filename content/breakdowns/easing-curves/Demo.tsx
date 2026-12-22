@@ -16,8 +16,18 @@ const EasingDemo = () => {
   const [pos, setPos] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setPos((p) => (p + 1) % 2), 1300);
-    return () => clearInterval(t);
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+    function sync() {
+      clearInterval(timer);
+      if (!media.matches) timer = window.setInterval(() => setPos((p) => 1 - p), 1300);
+    }
+    sync();
+    media.addEventListener('change', sync);
+    return () => {
+      clearInterval(timer);
+      media.removeEventListener('change', sync);
+    };
   }, []);
 
   return (
@@ -37,7 +47,7 @@ const EasingDemo = () => {
       <div
         style={{
           position: 'relative',
-          height: 60,
+          height: 92,
           background: 'var(--bg-2)',
           borderRadius: 10,
           padding: 8,
@@ -60,8 +70,8 @@ const EasingDemo = () => {
             maxWidth: 'calc(100% - 60px)',
           }}
         />
-        <div style={{ position: 'absolute', right: 12, bottom: 8 }} className="mono">
-          <span style={{ fontSize: 10, color: 'var(--muted)' }}>{CURVES[curve]}</span>
+        <div style={{ position: 'absolute', right: 8, bottom: 4, left: 8, textAlign: 'right', lineHeight: 1.15 }} className="mono">
+          <span style={{ fontSize: 12, color: 'var(--muted)' }}>{CURVES[curve]}</span>
         </div>
       </div>
     </DemoFrame>

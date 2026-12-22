@@ -32,6 +32,7 @@ export function LearningList({ written }: { written: Record<string, WrittenLesso
             ].map((f) => (
               <button
                 key={f.id}
+                aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id as typeof filter)}
                 style={{
                   padding: '7px 14px',
@@ -60,7 +61,7 @@ export function LearningList({ written }: { written: Record<string, WrittenLesso
                   <div
                     className="mono"
                     style={{
-                      fontSize: '11px',
+                      fontSize: 'var(--text-meta)',
                       color: 'var(--accent)',
                       letterSpacing: '0.1em',
                       textTransform: 'uppercase',

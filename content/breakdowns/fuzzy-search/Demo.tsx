@@ -60,7 +60,7 @@ const SearchDemo = () => {
       tags={['typing', 'matching']}
       desc="Match what the user means, not what they typed. Forgiving search reduces friction and reveals the depth of your content without forcing perfect spelling."
       controls={
-        <div className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
+        <div className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
           try: <span style={{ color: 'var(--accent)' }}>"otmsc"</span> or <span style={{ color: 'var(--accent)' }}>"empty"</span>
         </div>
       }
@@ -79,6 +79,7 @@ const SearchDemo = () => {
       >
         <Icon name="search" size={14} />
         <input
+          aria-label="Fuzzy search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Try misspelling something…"
@@ -86,14 +87,14 @@ const SearchDemo = () => {
             flex: 1,
             background: 'transparent',
             border: 0,
-            outline: 0,
+            minWidth: 0,
             color: 'var(--ink)',
             font: 'inherit',
-            fontSize: 13,
+            fontSize: 16,
           }}
         />
         {q && (
-          <span className="mono" style={{ fontSize: 11, color: 'var(--muted)' }}>
+          <span className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
             {results.length} hit{results.length !== 1 ? 's' : ''}
           </span>
         )}

@@ -110,7 +110,7 @@ export default function ExplorePage() {
                   href={d.src.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ marginTop: 'auto', fontSize: 11.5, color: 'var(--muted)' }}
+                  style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', minHeight: 36, fontSize: 'var(--text-action)', color: 'var(--ink-dim)' }}
                 >
                   {d.src.label} ↗
                 </a>
