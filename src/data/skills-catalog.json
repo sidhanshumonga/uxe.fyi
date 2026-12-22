@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 119,
+  "count": 125,
   "snippets": [
     {
       "id": "accordion-reveal",
@@ -516,6 +516,48 @@
       }
     },
     {
+      "id": "card-fan",
+      "name": "Card fan",
+      "category": "playful",
+      "summary": "Five playing cards fan out. Hover or focus to peek, then select one to lift it clear.",
+      "useWhen": "Small hands of cards or a playful choice between a few options.",
+      "avoidWhen": "Long lists or comparisons where every option must be fully visible.",
+      "trigger": "on-event",
+      "duration": "240ms",
+      "easing": "ease-out",
+      "tags": [
+        "cards",
+        "fan",
+        "hand",
+        "deck",
+        "select"
+      ],
+      "usage": "Use Tab to preview and Space to select or return a card. Read aria-pressed on each button. Keep the exposed edge wide enough to tap.",
+      "credit": [
+        {
+          "project": "dqnamo · Playing Cards",
+          "url": "https://www.dqnamo.com/lab/playing-cards"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-22",
+      "properties": [
+        "240ms)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1769,
+      "code": {
+        "html": "<div class=\"ux-card-fan\" role=\"group\" aria-label=\"Choose a card\">\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"Two of clubs\">2♣<span>♣</span></button>\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"Five of diamonds\">5♦<span>♦</span></button>\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"Ace of spades\">A♠<span>♠</span></button>\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"Nine of hearts\">9♥<span>♥</span></button>\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"King of clubs\">K♣<span>♣</span></button>\n</div>\n",
+        "css": ".ux-card-fan { display: flex; width: 310px; justify-content: center; align-items: flex-end; height: 206px; padding-bottom: 22px; }\n.ux-card-fan button { position: relative; display: flex; padding: 6px; width: 82px; height: 118px; background: #fffefa; border: 1px solid #b4afa6; border-radius: 10px; box-shadow: 0 3px 6px #1c18202b; color: #192f48; font: bold 17px Georgia; transform-origin: 50% 140%; transform: rotate(var(--a,0deg)) translateY(var(--lift,0px)); transition: transform var(--ux-dur,240ms) ease-out; cursor: pointer; }\n.ux-card-fan button + button { margin-left: -49px; }\n.ux-card-fan button:nth-child(even) { color: #bd3027; }\n.ux-card-fan button:first-child { --a: -12deg; }\n.ux-card-fan button:nth-child(2) { --a: -6deg; }\n.ux-card-fan button:nth-child(4) { --a: 6deg; }\n.ux-card-fan button:last-child { --a: 12deg; }\n.ux-card-fan span { position: absolute; inset: 26px 0 auto; font-size: 36px; text-align: center; }\n.ux-card-fan button:hover, .ux-card-fan button:focus-visible { --lift: -18px; }\n.ux-card-fan button[aria-pressed=true] { --lift: -72px; background: #ffefba; }\n.ux-card-fan button:focus-visible { outline: 3px solid #3056aa; }\n@media (prefers-reduced-motion: reduce) { .ux-card-fan button { transition: none; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-card-fan') ? root : root.querySelector('.ux-card-fan');\n  const events = new AbortController();\n  const { signal } = events;\n  const cards = el.querySelectorAll('button');\n  for (const card of cards) {\n    card.addEventListener('click', () => {\n      const pick = card.getAttribute('aria-pressed') === 'false';\n      for (const other of cards) other.setAttribute('aria-pressed', String(pick && other === card));\n    }, { signal });\n  }\n  return () => events.abort();\n}\n"
+      }
+    },
+    {
       "id": "card-flip-in",
       "name": "Card flip-in",
       "category": "entrance",
@@ -593,6 +635,49 @@
         "html": "<div class=\"ux-cart-bump is-bumped\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h10.2L20 7H6.2\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.5\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.5\"/></svg><span class=\"ux-cart-bump-count\" aria-live=\"polite\">3</span><button type=\"button\">Add to cart</button></div>\n",
         "css": ".ux-cart-bump { --ux-dur: 500ms; display: inline-flex; align-items: center; gap: 22px; font: 600 1rem system-ui, sans-serif; }\n.ux-cart-bump svg { width: 30px; height: 30px; fill: none; stroke: #1f1f1f; stroke-width: 1.8; stroke-linejoin: round; }\n.ux-cart-bump-count { position: relative; left: -32px; top: -12px; min-width: 18px; height: 18px; padding: 0 5px; margin-right: -32px; border-radius: 9px; background: #ff3d6e; color: #fff; font-size: .7rem; line-height: 18px; text-align: center; }\n.ux-cart-bump button { padding: .7em 1.2em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: inherit; cursor: pointer; }\n.ux-cart-bump.is-bumped svg { animation: ux-cart-bump var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }\n.ux-cart-bump.is-bumped .ux-cart-bump-count { animation: ux-cart-bump-count 360ms cubic-bezier(.34,1.56,.64,1) 120ms; }\n@keyframes ux-cart-bump { 0% { transform: none; } 30% { transform: translateY(-6px) rotate(-8deg); } 60% { transform: translateY(0) rotate(4deg); } 100% { transform: none; } }\n@keyframes ux-cart-bump-count { 0% { transform: scale(.4); } 100% { transform: scale(1); } }\n@media (prefers-reduced-motion: reduce) { .ux-cart-bump.is-bumped svg, .ux-cart-bump.is-bumped .ux-cart-bump-count { animation: none; } }\n",
         "js": "function mount(root) {\n  const el = root.matches('.ux-cart-bump') ? root : root.querySelector('.ux-cart-bump');\n  const count = el.querySelector('.ux-cart-bump-count');\n  const onClick = () => { count.textContent = Number(count.textContent) + 1; el.classList.remove('is-bumped'); requestAnimationFrame(() => el.classList.add('is-bumped')); };\n  el.querySelector('button').addEventListener('click', onClick);\n  return () => el.querySelector('button').removeEventListener('click', onClick);\n}\n"
+      }
+    },
+    {
+      "id": "cassette-player",
+      "name": "Cassette player",
+      "category": "playful",
+      "summary": "Twin reels turn while an eight-note synth phrase plays, then stop on the beat.",
+      "useWhen": "Short audio previews and interactive sound samples.",
+      "avoidWhen": "Long tracks needing seeking, transcripts or a full player.",
+      "trigger": "on-event",
+      "duration": "1600ms",
+      "easing": "linear",
+      "tags": [
+        "tape",
+        "player",
+        "cassette",
+        "audio",
+        "reel",
+        "play",
+        "pause"
+      ],
+      "usage": "Play starts a local Web Audio sequence. Pause preserves position. Replay or unmount closes the audio context. The duration control sets reel speed only. Reduced motion leaves a static play indicator.",
+      "credit": [
+        {
+          "project": "dqnamo · Cassette Player",
+          "url": "https://www.dqnamo.com/lab/cassette-player"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-22",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 3276,
+      "code": {
+        "html": "<div class=\"ux-cassette-player\">\n  <div class=\"tape\">\n    <div class=\"label\"><strong>A</strong> Sunroom / 01</div>\n    <div class=\"window\" aria-hidden=\"true\"><i></i><i></i></div>\n    <div class=\"stripe\"></div>\n  </div>\n  <button type=\"button\">▶ Play</button>\n  <output>00:00</output>\n</div>\n",
+        "css": ".ux-cassette-player { width: 244px; font: bold 13px monospace; text-align: center; color: #28252b; }\n.ux-cassette-player .tape { background: #25252b; padding: 13px 12px 22px; border-radius: 12px; box-shadow: inset 0 -5px #14151a,0 5px 8px #22172733; }\n.ux-cassette-player .label { padding: 8px; background: #fff2cf; border-radius: 6px 6px 0 0; text-align: left; font: italic bold 17px Georgia; }\n.ux-cassette-player strong { display: inline-block; background: #28252b; color: #fff2cf; padding: 3px 6px; font: bold 14px monospace; margin-right: 8px; }\n.ux-cassette-player .window { display: flex; justify-content: space-between; padding: 6px 20px; background: linear-gradient(#ea6946 45%,#ffb542 45% 72%,#ffdf72 72%); }\n.ux-cassette-player i { display: block; width: 40px; height: 40px; border-radius: 50%; border: 5px solid #202128; background: radial-gradient(circle,#25252b 29%,transparent 30% 51%,#fff2cf 52%),repeating-conic-gradient(#25252b 0 40deg,#fff2cf 40deg 60deg); animation: ux-cassette-player-spin var(--ux-dur,1600ms) linear infinite paused; }\n.ux-cassette-player.playing i { animation-play-state: running; }\n@keyframes ux-cassette-player-spin { to { transform: rotate(1turn); } }\n.ux-cassette-player .stripe { height: 11px; background: #fff2cf; border-radius: 0 0 6px 6px; }\n.ux-cassette-player button { margin: 16px 14px 0 0; min-width: 100px; padding: 12px; border: 0; border-radius: 22px; background: #292634; color: white; font: inherit; cursor: pointer; }\n@media (prefers-reduced-motion: reduce) { .ux-cassette-player i { animation: none; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-cassette-player') ? root : root.querySelector('.ux-cassette-player');\n  const events = new AbortController();\n  const { signal } = events;\n  const button = el.querySelector('button');\n  const time = el.querySelector('output');\n  let audio, tick, index = 0, tone;\n  const notes = [294, 440, 587, 554, 440, 370, 330, 294];\n  function pause() {\n    clearInterval(tick);\n    tone?.stop();\n    tone = null;\n    if (index === notes.length) index = 0;\n    el.classList.remove('playing');\n    button.textContent = index ? '▶ Resume' : '▶ Play';\n  }\n  function beat() {\n    if (index === notes.length) {\n      pause();\n      time.value = '00:04';\n      return;\n    }\n    if (index % 2 === 0) time.value = '00:0' + index / 2;\n    tone = audio.createOscillator();\n    const gain = audio.createGain();\n    const now = audio.currentTime;\n    tone.frequency.value = notes[index++];\n    gain.gain.setValueAtTime(0, now);\n    gain.gain.linearRampToValueAtTime(.08, now + .02);\n    gain.gain.exponentialRampToValueAtTime(.0001, now + .45);\n    tone.connect(gain).connect(audio.destination);\n    tone.start();\n    tone.stop(now + .46);\n  }\n  button.addEventListener('click', async () => {\n    if (el.classList.contains('playing')) return pause();\n    try {\n      audio ??= new AudioContext();\n      await audio.resume();\n      if (signal.aborted || el.classList.contains('playing')) return;\n      el.classList.add('playing');\n      button.textContent = 'Ⅱ Pause';\n      beat();\n      tick = setInterval(beat, 500);\n    } catch {\n      pause();\n      time.value = 'Audio unavailable';\n    }\n  }, { signal });\n  return () => { events.abort(); pause(); audio?.close(); };\n}\n"
       }
     },
     {
@@ -2561,6 +2646,48 @@
       }
     },
     {
+      "id": "logo-trace",
+      "name": "Logo trace",
+      "category": "loading",
+      "summary": "Three cut facets of a mountain trace in ink, then fill with color.",
+      "useWhen": "A one-time brand reveal during a short startup.",
+      "avoidWhen": "Determinate progress or delaying content for visual effect.",
+      "trigger": "on-mount",
+      "duration": "1100ms",
+      "easing": "linear",
+      "tags": [
+        "logo",
+        "draw",
+        "fill",
+        "svg",
+        "outline",
+        "loading"
+      ],
+      "usage": "Replace the paths with your own closed outlines and keep pathLength at 1. Replay by remounting. The mark is decorative, so supply loading status separately.",
+      "credit": [
+        {
+          "project": "dqnamo · Logo Trace Loader",
+          "url": "https://www.dqnamo.com/lab/logo-trace-loader"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-22",
+      "properties": [
+        "fill-opacity",
+        "stroke-dashoffset"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 725,
+      "code": {
+        "html": "<svg class=\"ux-logo-trace\" viewBox=\"0 0 180 136\" aria-hidden=\"true\">\n  <path pathLength=\"1\" d=\"M15 112 65 26 85 61 56 112Z\"/>\n  <path pathLength=\"1\" d=\"M67 112 120 20 140 55 107 112Z\"/>\n  <path pathLength=\"1\" d=\"M118 112 145 65 172 112Z\"/>\n</svg>\n",
+        "css": ".ux-logo-trace { display: block; width: 164px; color: #24305c; }\n.ux-logo-trace path { stroke: currentColor; fill: currentColor; stroke-linejoin: round; stroke-width: 3px; stroke-dasharray: 1; animation: ux-logo-trace-draw var(--ux-dur,1100ms) linear both; }\n.ux-logo-trace path:nth-child(2) { color: #5b49c9; animation-delay: calc(var(--ux-dur,1100ms) * .07); }\n.ux-logo-trace path:last-child { color: #c23f21; animation-delay: calc(var(--ux-dur,1100ms) * .14); }\n@keyframes ux-logo-trace-draw { 0% { stroke-dashoffset: 1; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .ux-logo-trace path { animation: none; } }\n"
+      }
+    },
+    {
       "id": "magnetic-button",
       "name": "Magnetic button",
       "category": "feedback",
@@ -4359,6 +4486,47 @@
       }
     },
     {
+      "id": "tactile-button",
+      "name": "Tactile button",
+      "category": "feedback",
+      "summary": "A raised key travels down to a solid stop and springs back on release.",
+      "useWhen": "Momentary actions such as capture or push to talk.",
+      "avoidWhen": "Persistent on/off controls that need a visible selected state.",
+      "trigger": "on-event",
+      "duration": "140ms",
+      "easing": "ease-out",
+      "tags": [
+        "button",
+        "press",
+        "tactile",
+        "physical",
+        "keyboard"
+      ],
+      "usage": "Attach your action to the native click event. Only the face moves, keeping the hit target stable. Space holds the key down. Reduced motion uses a color change.",
+      "credit": [
+        {
+          "project": "dqnamo · Tactile Button",
+          "url": "https://www.dqnamo.com/lab/tactile-button"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-22",
+      "properties": [
+        "140ms)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 866,
+      "code": {
+        "html": "<button class=\"ux-tactile-button\" type=\"button\"><span><b aria-hidden=\"true\">✳</b> Press me</span></button>\n",
+        "css": ".ux-tactile-button { display: block; border: 5px solid #30281f; background: #9b3816; border-radius: 22px; padding: 0 0 8px; box-shadow: 0 5px 0 #30281f, 0 9px 12px #45290830; cursor: pointer; }\n.ux-tactile-button span { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 13px 24px; background: linear-gradient(#ffb86a,#ff8543); color: #341b0d; box-shadow: inset 0 3px 0 #ffd294; font: 750 18px system-ui; transition: transform var(--ux-dur,140ms) ease-out; }\n.ux-tactile-button b { font-size: 25px; }\n.ux-tactile-button:active span { transform: translateY(8px); transition-duration: 50ms; }\n.ux-tactile-button:focus-visible { outline: 3px solid #244bbe; outline-offset: 8px; }\n@media (prefers-reduced-motion: reduce) { .ux-tactile-button span { transition: none; } .ux-tactile-button:active span { transform: none; background: #ffcc87; } }\n"
+      }
+    },
+    {
       "id": "tag-cascade",
       "name": "Tag cascade",
       "category": "entrance",
@@ -4436,6 +4604,48 @@
         "html": "<button class=\"ux-tap-haptic\" data-haptic=\"light\">Hold to feel it</button>\n",
         "css": ".ux-tap-haptic {\n  --ux-dur: 120ms;\n  font: 600 1rem system-ui, sans-serif;\n  padding: .85em 1.4em;\n  border: 0;\n  border-radius: 14px;\n  background: #ff3d88;\n  color: #fff;\n  transition: transform var(--ux-dur) cubic-bezier(.2,0,0,1);\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n}\n.ux-tap-haptic:active { transform: scale(.96); }\n@media (prefers-reduced-motion: reduce) {\n  .ux-tap-haptic { transition: none; }\n}\n",
         "js": "// Tiny haptics helper. iOS Safari has no Vibration API, so this quietly does nothing there.\nconst haptics = {\n  light: () => navigator.vibrate?.(10),\n  medium: () => navigator.vibrate?.(20),\n  success: () => navigator.vibrate?.([12, 40, 18]),\n  error: () => navigator.vibrate?.([30, 50, 30]),\n};\n\nfunction mount(root) {\n  const onDown = (e) => {\n    const b = e.target.closest('[data-haptic]');\n    if (b) haptics[b.dataset.haptic]?.();\n  };\n  root.addEventListener('pointerdown', onDown);\n  return () => root.removeEventListener('pointerdown', onDown);\n}\n"
+      }
+    },
+    {
+      "id": "tap-to-pay",
+      "name": "Tap to pay",
+      "category": "feedback",
+      "summary": "A demo card approaches a reader as four lights confirm the simulated tap.",
+      "useWhen": "Product tours and contactless checkout tutorials.",
+      "avoidWhen": "Inferring a real payment outcome from a timer.",
+      "trigger": "on-event",
+      "duration": "900ms",
+      "easing": "ease-out",
+      "tags": [
+        "payment",
+        "contactless",
+        "nfc",
+        "checkout",
+        "card"
+      ],
+      "usage": "This is a simulation with no payment API or card data. Activate again to replay. In a checkout, wait for a verified transaction result before showing success.",
+      "credit": [
+        {
+          "project": "dqnamo · Contactless Payment",
+          "url": "https://www.dqnamo.com/lab/contactless-payment"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-22",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2436,
+      "code": {
+        "html": "<div class=\"ux-tap-to-pay\">\n  <div class=\"reader\"><span aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span><output>Tap to try</output></div>\n  <button type=\"button\"><b aria-hidden=\"true\">)))</b>Demo card</button>\n</div>\n",
+        "css": ".ux-tap-to-pay { width: 222px; height: 204px; position: relative; text-align: center; font: 600 15px system-ui; }\n.ux-tap-to-pay .reader { margin: auto; width: 162px; height: 136px; border-radius: 24px; background: #22262e; box-shadow: inset 0 -6px #10131b; color: white; }\n.ux-tap-to-pay span { display: flex; gap: 7px; justify-content: center; padding: 22px 0 12px; }\n.ux-tap-to-pay i { width: 19px; height: 6px; border-radius: 4px; background: #616773; }\n.ux-tap-to-pay button { position: absolute; right: 14px; bottom: 10px; width: 150px; height: 92px; display: grid; justify-items: start; padding: 13px; border: 1px solid #c2f8e0; border-radius: 13px; background: linear-gradient(125deg,#c6ffb2,#54d5b2); color: #123e3b; box-shadow: 0 6px 12px #061d2b38; font: inherit; cursor: pointer; transform: rotate(-7deg); }\n.ux-tap-to-pay b { justify-self: end; letter-spacing: 2px; }\n.ux-tap-to-pay.busy button { animation: ux-tap-to-pay-tap var(--ux-dur,900ms) ease-out; }\n@keyframes ux-tap-to-pay-tap { 35%,65% { transform: translate(-22px,-39px) rotate(0deg); } }\n.ux-tap-to-pay.done i, .ux-tap-to-pay.busy i { background: #91fbd3; }\n.ux-tap-to-pay.busy i { animation: ux-tap-to-pay-light var(--ux-dur,900ms) ease-out backwards; }\n.ux-tap-to-pay i:nth-child(2) { animation-delay: calc(var(--ux-dur,900ms) * .08); }\n.ux-tap-to-pay i:nth-child(3) { animation-delay: calc(var(--ux-dur,900ms) * .16); }\n.ux-tap-to-pay i:nth-child(4) { animation-delay: calc(var(--ux-dur,900ms) * .24); }\n@keyframes ux-tap-to-pay-light { 0%,30% { opacity: .2; } 40% { opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .ux-tap-to-pay.busy button, .ux-tap-to-pay.busy i { animation: none; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-tap-to-pay') ? root : root.querySelector('.ux-tap-to-pay');\n  const events = new AbortController();\n  const { signal } = events;\n  const card = el.querySelector('button');\n  const status = el.querySelector('output');\n  let timer;\n  card.addEventListener('click', () => {\n    if (el.classList.contains('busy')) return;\n    el.classList.remove('done');\n    el.classList.add('busy');\n    status.value = 'Reading…';\n    const ms = parseFloat(getComputedStyle(el).getPropertyValue('--ux-dur')) || 900;\n    timer = setTimeout(() => {\n      el.classList.replace('busy', 'done');\n      status.value = 'Demo complete ✓';\n    }, ms);\n  }, { signal });\n  return () => { events.abort(); clearTimeout(timer); };\n}\n"
       }
     },
     {
@@ -4554,6 +4764,48 @@
       "code": {
         "html": "<div class=\"ux-tick-wave\" role=\"status\" aria-label=\"Listening\">\n  <i></i><i></i><i></i><i></i><i></i>\n</div>\n",
         "css": ".ux-tick-wave {\n  --ux-dur: 1000ms;\n  display: inline-flex;\n  align-items: flex-end;\n  gap: 4px;\n  height: 32px;\n}\n.ux-tick-wave i {\n  width: 5px;\n  height: 100%;\n  border-radius: 3px;\n  background: #ff3d88;\n  transform: scaleY(.3);\n  transform-origin: 50% 100%;\n  animation: ux-tick-wave var(--ux-dur) ease-in-out infinite;\n}\n.ux-tick-wave i:nth-child(2) { animation-delay: -800ms; }\n.ux-tick-wave i:nth-child(3) { animation-delay: -600ms; }\n.ux-tick-wave i:nth-child(4) { animation-delay: -400ms; }\n.ux-tick-wave i:nth-child(5) { animation-delay: -200ms; }\n@keyframes ux-tick-wave {\n  0%, 100% { transform: scaleY(.3); }\n  50% { transform: scaleY(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-tick-wave i { animation: none; transform: scaleY(.6); }\n}\n"
+      }
+    },
+    {
+      "id": "ticket-parallax",
+      "name": "Ticket parallax",
+      "category": "playful",
+      "summary": "A die-cut night train ticket tilts as the moon moves behind the ridgeline.",
+      "useWhen": "Event passes and collectible tickets.",
+      "avoidWhen": "Scannable codes or boarding details in active use.",
+      "trigger": "on-event",
+      "duration": "220ms",
+      "easing": "ease-out",
+      "tags": [
+        "ticket",
+        "parallax",
+        "pass",
+        "depth",
+        "event"
+      ],
+      "usage": "Move the pointer or activate the ticket to alternate viewing angles. A fixed outer button keeps the pointer coordinates stable. Reduced motion toggles the sky color instead.",
+      "credit": [
+        {
+          "project": "dqnamo · Ticket",
+          "url": "https://www.dqnamo.com/lab/ticket"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-22",
+      "properties": [
+        "220ms)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2679,
+      "code": {
+        "html": "<button type=\"button\" class=\"ux-ticket-parallax\" aria-label=\"Change night train ticket view\">\n  <span class=\"pass\">\n    <span class=\"sky\"><i></i><b>Night Rail</b><small>OSLO → BERGEN</small></span>\n    <span class=\"stub\">SEAT<strong>14A</strong>22:40</span>\n  </span>\n</button>\n",
+        "css": ".ux-ticket-parallax { display: block; padding: 10px; background: transparent; border: 0; cursor: pointer; perspective: 600px; }\n.ux-ticket-parallax .pass { display: flex; border-radius: 12px; overflow: hidden; color: white; text-align: left; background: #242759; mask: radial-gradient(circle at 185px 0, transparent 8px, black 9px) top / 100% 51% no-repeat, radial-gradient(circle at 185px 100%, transparent 8px, black 9px) bottom / 100% 51% no-repeat; transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform var(--ux-dur,220ms) ease-out; }\n.ux-ticket-parallax .sky { position: relative; width: 185px; height: 142px; background: linear-gradient(#1c2150,#7766bd 70%,#ffa57b); }\n.ux-ticket-parallax i { position: absolute; right: 24px; top: 19px; width: 38px; height: 38px; background: #ffdb91; border-radius: 50%; transform: translate(var(--x,0),var(--y,0)); transition: transform var(--ux-dur,220ms) ease-out; }\n.ux-ticket-parallax .sky::after { content: \"\"; position: absolute; inset: 0; background: #181937; clip-path: polygon(0 36%,22% 20%,54% 49%,80% 32%,100% 48%,100% 100%,0 100%); }\n.ux-ticket-parallax b, .ux-ticket-parallax small { position: absolute; left: 15px; bottom: 38px; z-index: 1; font: italic bold 26px Georgia; }\n.ux-ticket-parallax small { bottom: 17px; font: 11px monospace; letter-spacing: 1px; }\n.ux-ticket-parallax .stub { width: 67px; display: grid; place-content: center; text-align: center; font: bold 12px monospace; border-left: 2px dashed #928cbe; }\n.ux-ticket-parallax strong { margin: 7px 0; font-size: 22px; color: #ffdb91; }\n@media (prefers-reduced-motion: reduce) { .ux-ticket-parallax .pass, .ux-ticket-parallax i { transition: none; transform: none; } .ux-ticket-parallax.alt .sky { background: #295e75; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-ticket-parallax') ? root : root.querySelector('.ux-ticket-parallax');\n  const events = new AbortController();\n  const { signal } = events;\n  const reduce = matchMedia('(prefers-reduced-motion: reduce)');\n  function tilt(x, y) {\n    el.style.setProperty('--rx', -y * 8 + 'deg');\n    el.style.setProperty('--ry', x * 10 + 'deg');\n    el.style.setProperty('--x', -x * 12 + 'px');\n    el.style.setProperty('--y', -y * 8 + 'px');\n  }\n  el.addEventListener('pointermove', e => {\n    if (reduce.matches) return;\n    const r = el.getBoundingClientRect();\n    tilt(2 * (e.clientX - r.left) / r.width - 1, 2 * (e.clientY - r.top) / r.height - 1);\n  }, { signal });\n  el.addEventListener('pointerleave', () => tilt(0, 0), { signal });\n  el.addEventListener('click', () => tilt(el.classList.toggle('alt') ? 1 : -1, .5), { signal });\n  return () => events.abort();\n}\n"
       }
     },
     {
