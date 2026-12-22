@@ -31,3 +31,13 @@ The motion catalog is vendored, not fetched at build time: `npm run skills:sync`
 The site sends baseline security headers (`next.config.ts`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and a Content-Security-Policy in report-only mode while it is tested. HTTPS and HSTS are handled by the host.
 
 If you find a way around any of these guards, that counts as a vulnerability — please report it as above.
+
+## Automated checks
+
+The Security workflow scans the checked-out files and reachable Git history with Gitleaks on pull requests, pushes to main and Mondays. It redacts matches in logs. If a real credential is flagged, revoke or rotate it before removing it from the repository. Review any false positive before adding a narrowly scoped exception.
+
+The npm audit includes development dependencies from the lockfile. High and critical advisories fail the check.
+
+## Testing CSP enforcement
+
+The site defaults to report-only mode. Set `UXE_ENFORCE_CSP=1` during both build and start on a preview to test enforcement. Check the theme toggle, gallery previews, demos and GitHub images for browser policy violations before enabling it in production. Unset the variable and rebuild to restore report-only mode. CI tests the headers returned by the production build. HSTS is set by the host.

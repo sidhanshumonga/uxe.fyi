@@ -3,8 +3,7 @@ import type { NextConfig } from "next";
 // Baseline security headers. HSTS is set by Vercel at the HTTPS layer.
 // The Content-Security-Policy starts in report-only mode: browsers log what it
 // would block (DevTools console) without breaking the theme script or JSON-LD.
-// Once the console stays clean in production, rename the header to
-// Content-Security-Policy to enforce it.
+// Set UXE_ENFORCE_CSP=1 at build time to test enforcement on a preview.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -24,7 +23,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
-  { key: "Content-Security-Policy-Report-Only", value: csp },
+  { key: process.env.UXE_ENFORCE_CSP === "1" ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only", value: csp },
 ];
 
 const nextConfig: NextConfig = {
