@@ -41,3 +41,11 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Check production response headers
+        run: |
+          node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 38127 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:38127/ -o /dev/null
+          node scripts/check-headers.mjs
