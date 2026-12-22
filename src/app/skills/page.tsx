@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { Icon } from '@/components/Icon';
 import { getSnippets, isNewSnippet, toPreview, INSTALL_PLUGIN, INSTALL_SKILL, SKILLS_REPO, CATEGORY_LABELS } from '@/lib/skills';
@@ -53,6 +54,7 @@ export default function SkillsPage() {
         </div>
       </section>
 
+      <div className="container"><Link className="btn ghost" href="/agent-skills">Explore all eight agent plugins →</Link></div>
       <RepoShowcase snippetCount={snippets.length} />
 
       <section style={{ paddingTop: 0 }} aria-labelledby="sk-all">

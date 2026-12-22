@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 // One place, so the page <title>, Open Graph/Twitter tags and the generated
 // share image (opengraph-image.tsx in each section) stay in sync.
 
-export type SectionKey = 'explore' | 'learning' | 'roadmaps' | 'thinking' | 'breakdowns' | 'skills' | 'community' | 'resources';
+export type SectionKey = 'explore' | 'learning' | 'roadmaps' | 'thinking' | 'breakdowns' | 'skills' | 'agentSkills' | 'community' | 'resources';
 
 interface Section {
   path: string;
@@ -50,6 +50,13 @@ export const SECTIONS: Record<SectionKey, Section> = {
     ogTitle: 'Interaction breakdowns',
     description: 'Real interactions taken apart, with live demos you can play with: optimistic UI, skeletons, fuzzy search, easing, undo, hover intent and more.',
     headline: ['Real interactions,', 'taken apart.'],
+  },
+  agentSkills: {
+    path: '/agent-skills',
+    title: 'Agent skills for UX engineering — uxe.fyi',
+    ogTitle: 'Agent skills for UX engineering',
+    description: 'Explore eight open-source plugins for coding agents. Compare a browser audit before and after fixes, then install the skill that fits your task.',
+    headline: ['Agent skills for', 'UX engineering.'],
   },
   skills: {
     path: '/skills',
