@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { record } from './referral';
+import { useEffect, useState } from 'react';
 import { CopyButton } from '../skills/CopyButton';
 import { install, plugins, repo } from './directory';
 import samples from './samples.json';
@@ -45,6 +46,7 @@ export function AuditSample() {
 }
 
 export function Directory() {
+  useEffect(() => { record('visit'); }, []);
   const [active, setActive] = useState(0);
   const [claude, setClaude] = useState(true);
   const plugin = plugins[active];
@@ -69,18 +71,22 @@ export function Directory() {
       </div>
       <div className="as-install" id="installation" tabIndex={-1} aria-labelledby="plugin-name" role="region">
         <div className="as-row"><h3 id="plugin-name" aria-live="polite">{plugin.id}</h3>
-          <a href={repo + '/tree/main/plugins/' + plugin.id}>Source ↗</a>
+          <a onClick={() => record('source', plugin.id)} href={repo + '/tree/main/plugins/' + plugin.id}>Source ↗</a>
         </div>
         <div className="as-switch" role="group" aria-label="Installation format">
           <button aria-pressed={claude} onClick={() => setClaude(true)}>Claude Code</button>
           <button aria-pressed={!claude} onClick={() => setClaude(false)}>Skill only</button>
         </div>
         <p>{claude ? 'Run in your terminal. Add the marketplace once, then install the plugin.' : 'Install the standalone skill for Codex, Cursor or another compatible agent. Plugin hooks are excluded.'}</p>
-        <div className="as-code"><code>{command}</code><CopyButton text={command} label="Copy install" className="btn ghost" /></div>
+        <div className="as-code"><code>{command}</code><CopyButton text={command} onCopied={() => record(claude ? 'copy-plugin' : 'copy-skill', plugin.id)} label="Copy install" className="btn ghost" /></div>
         <h4 className="mono">Try this prompt</h4>
         <blockquote>{plugin.prompt}</blockquote>
         <CopyButton text={plugin.prompt} label="Copy prompt" className="btn ghost" />
       </div>
     </div>
   );
+}
+
+export function RepositoryLink() {
+  return <a className="btn ghost" href={repo} onClick={() => record('repository')}>GitHub ↗</a>;
 }

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { sectionMetadata } from '@/lib/sections';
 import { getSnippets } from '@/lib/skills';
 import { CopyButton } from '../skills/CopyButton';
-import { AuditSample, Directory } from './Panels';
+import { AuditSample, Directory, RepositoryLink } from './Panels';
 import { repo, checker } from './directory';
 import './agent.css';
 
@@ -17,7 +17,7 @@ export default function AgentSkills() {
           <div className="as-kicker mono"><span aria-hidden="true">✳</span> uxe-skills &nbsp; / &nbsp; Open source</div>
           <h1 className="display">Agent skills for<br /><em className="serif-italic">UX engineering.</em></h1>
           <p>Give your coding agent eight plugins for the details people notice, from keyboard focus and failed saves to the timing of a button press.</p>
-          <div className="as-actions"><a className="btn primary" href="#plugins">Choose a plugin ↓</a><a className="btn ghost" href={repo}>GitHub ↗</a></div>
+          <div className="as-actions"><a className="btn primary" href="#plugins">Choose a plugin ↓</a><RepositoryLink /></div>
           <Link className="as-link" href="/skills">Explore {getSnippets().length} live motion examples →</Link>
         </div>
         <AuditSample />
