@@ -14,4 +14,4 @@
 .policy dd { margin: 0; }
 .policy a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .policy a:hover { text-decoration-color: var(--accent); }
-.policy > a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
+.policy > a:first-child, .policy p:last-child > a { display: inline-flex; align-items: center; min-height: 44px; }
