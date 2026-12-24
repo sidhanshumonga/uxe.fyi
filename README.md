@@ -1,4 +1,4 @@
-<a href="https://uxe.fyi">
+<a href="https://www.uxe.fyi">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
@@ -6,13 +6,15 @@
   </picture>
 </a>
 
+[Explore eight Agent Skills](https://www.uxe.fyi/agent-skills?utm_source=uxe-fyi) · [Try the motion gallery](https://www.uxe.fyi/skills) · [Distribution and referral guide](docs/distribution.md)
+
 <p align="center">
   <b>The open-source home for UX Engineering.</b><br>
   A living handbook, a career bridge, and a community for people who care how interfaces <i>feel</i>.
 </p>
 
 <p align="center">
-  <a href="https://uxe.fyi"><b>uxe.fyi</b></a> ·
+  <a href="https://www.uxe.fyi"><b>uxe.fyi</b></a> ·
   <a href="https://uxe.fyi/explore">What is UXE?</a> ·
   <a href="https://uxe.fyi/breakdowns">Breakdowns</a> ·
   <a href="https://uxe.fyi/skills">Motion skills</a> ·

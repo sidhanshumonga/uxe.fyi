@@ -73,3 +73,31 @@ try {
 } finally {
   await browser.close()
 }
+
+const analyticsBrowser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await analyticsBrowser.newPage({ baseURL, permissions: ['clipboard-write'] })
+  const events = []
+  page.on('request', req => {
+    if (req.url().endsWith('/api/distribution')) events.push(req.headers())
+  })
+  const response = () => page.waitForResponse(r => r.url().endsWith('/api/distribution'), { timeout: 6000 })
+  const visit = response()
+  await page.goto('/agent-skills?utm_source=agensi&unused=private')
+  assert.equal((await visit).status(), 204)
+  const copy = response()
+  await page.locator('.as-install .as-code button').click()
+  assert.equal((await copy).status(), 204)
+  assert.deepEqual(events.map(e => e['x-event']), ['visit', 'copy-plugin'])
+  for (const headers of events) {
+    assert.equal(headers['x-source'], 'agensi')
+    assert.ok(!headers.referer)
+  }
+  await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }))
+  await page.reload()
+  await page.locator('.as-install .as-code button').click()
+  await page.getByText('Copied', { exact: true }).first().waitFor()
+  assert.equal(events.length, 2)
+} finally {
+  await analyticsBrowser.close()
+}
