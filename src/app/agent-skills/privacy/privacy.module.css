@@ -1,0 +1,17 @@
+.policy {
+  width: min(680px, 100% - 40px);
+  margin: clamp(42px, 7vw, 96px) auto;
+  color: var(--ink-dim);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.policy h1, .policy h2, .policy dt { color: var(--ink); line-height: 1.16; }
+.policy h1 { font-size: clamp(40px, 6vw, 68px); margin: 28px 0 12px; }
+.policy h2 { margin: 44px 0 16px; font-size: 26px; letter-spacing: -.03em; }
+.policy p { margin: 16px 0; }
+.policy dt { font-weight: 600; margin: 24px 0 8px; }
+.policy dd { margin: 0; }
+.policy a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.policy a:hover { text-decoration-color: var(--accent); }
+.policy > a:first-child, .policy p:last-child > a { display: inline-flex; align-items: center; min-height: 44px; }

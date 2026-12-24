@@ -48,7 +48,7 @@ export default function AgentSkills() {
       </section>
       <section className="as-trust">
         <h2 className="display">What runs locally?</h2>
-        <p>In Claude Code, motion, forms and accessibility plugins can lint files after edits. Browser checks open the page you specify in Chrome, including its network requests. Review the scripts before installing.</p>
+        <p>In Claude Code, motion, forms and accessibility plugins can lint files after edits. Browser checks open the page you specify in Chrome, including its network requests. Review the scripts before installing. <Link href="/agent-skills/privacy">Read the privacy policy</Link>.</p>
         <a className="as-link" href={repo + '/blob/main/SECURITY.md'}>Review permissions by plugin ↗</a>
       </section>
     </div>
