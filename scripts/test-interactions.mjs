@@ -93,8 +93,22 @@ try {
     assert.equal(headers['x-source'], 'agensi')
     assert.ok(!headers.referer)
   }
+  const privacy = page.getByRole('link', { name: 'Read the privacy policy' })
+  assert.equal(await privacy.getAttribute('href'), '/agent-skills/privacy')
+  await privacy.click()
+  await page.waitForURL('**/agent-skills/privacy')
+  await page.getByRole('heading', { name: 'UXE Skills privacy policy' }).waitFor()
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://www.uxe.fyi/agent-skills/privacy')
+  const policy = await page.locator('article').innerText()
+  for (const name of ['motion', 'feel', 'haptics', 'copy', 'forms', 'states', 'a11y', 'optimistic']) {
+    assert.ok(policy.includes('ui-' + name), name)
+  }
+  await page.setViewportSize({ width: 320, height: 720 })
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+  assert.ok((await (await page.request.get('/sitemap.xml')).text()).includes('/agent-skills/privacy'))
+  assert.equal(events.length, 2)
   await page.addInitScript(() => Object.defineProperty(navigator, 'globalPrivacyControl', { value: true }))
-  await page.reload()
+  await page.goto('/agent-skills?utm_source=agensi')
   await page.locator('.as-install .as-code button').click()
   await page.getByText('Copied', { exact: true }).first().waitFor()
   assert.equal(events.length, 2)

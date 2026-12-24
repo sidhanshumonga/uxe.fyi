@@ -50,6 +50,7 @@ export default function Footer() {
             <a href="https://github.com/sidhanshumonga/uxe.fyi/issues" target="_blank" rel="noopener noreferrer">Open an issue</a>
             <a href="https://github.com/sidhanshumonga/uxe.fyi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noopener noreferrer">Good first issues</a>
             <a href="https://github.com/sidhanshumonga/uxe.fyi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing guide</a>
+            <Link href="/agent-skills/privacy">Plugin privacy</Link>
             <a href="/feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
           </div>
         </div>
