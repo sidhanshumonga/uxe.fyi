@@ -6,7 +6,7 @@ export { CATEGORY_LABELS, type Category, type PreviewSnippet } from './skills-ty
 import type { PreviewSnippet } from './skills-types';
 
 // The motion catalog is vendored from github.com/sidhanshumonga/uxe-skills
-// (plugins/ui-motion/skills/motion/catalog.json) by `npm run skills:sync`.
+// (see skills-catalog.source.json for the pinned path and revision) by `npm run skills:sync`.
 // Never edit src/data/skills-catalog.json by hand: change the snippet in uxe-skills.
 
 export const SKILLS_REPO = 'https://github.com/sidhanshumonga/uxe-skills';
