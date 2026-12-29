@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 125,
+  "count": 127,
   "snippets": [
     {
       "id": "accordion-reveal",
@@ -2020,6 +2020,48 @@
       "code": {
         "html": "<p class=\"ux-hand-wave\"><span class=\"ux-hand-wave-hand\" aria-hidden=\"true\">👋</span><span class=\"ux-hand-wave-text\">Hi, I'm Sid</span></p>\n",
         "css": ".ux-hand-wave { --ux-dur: 1800ms; display: inline-flex; align-items: center; gap: 12px; margin: 0; font: 800 1.7rem system-ui, sans-serif; }\n.ux-hand-wave-hand { display: inline-block; font-size: 2.4rem; transform-origin: 72% 82%; animation: ux-hand-wave var(--ux-dur) ease-in-out 200ms both; }\n.ux-hand-wave-text { display: inline-block; clip-path: inset(0 100% 0 0); animation: ux-hand-wave-text 600ms cubic-bezier(.65,0,.35,1) 350ms forwards; }\n@keyframes ux-hand-wave { 0% { transform: scale(.4) rotate(-20deg); opacity: 0; } 10% { transform: rotate(0); opacity: 1; } 20% { transform: rotate(16deg); } 30% { transform: rotate(-8deg); } 40% { transform: rotate(16deg); } 50% { transform: rotate(-6deg); } 60% { transform: rotate(12deg); } 75% { transform: rotate(-2deg); } 100% { transform: none; } }\n@keyframes ux-hand-wave-text { to { clip-path: inset(0 0 0 0); } }\n@media (prefers-reduced-motion: reduce) { .ux-hand-wave-hand, .ux-hand-wave-text { animation: none; } .ux-hand-wave-text { clip-path: none; } }\n"
+      }
+    },
+    {
+      "id": "header-condense",
+      "name": "Condensing large-title header",
+      "category": "surface",
+      "summary": "A big page title scrolls away while a compact title and a hairline fade into the sticky bar, tied to scroll position with no JS.",
+      "useWhen": "List and settings screens with a large page title: inboxes, feeds, settings, a document list. The compact title keeps people oriented once the big one is gone.",
+      "avoidWhen": "Pages without a large title (a plain sticky bar is enough), and headers holding controls people need while scrolling, like search or filters; keep those at full size.",
+      "trigger": "in-view",
+      "duration": "scroll-driven",
+      "easing": "linear",
+      "tags": [
+        "header",
+        "sticky",
+        "large title",
+        "scroll-timeline",
+        "navigation",
+        "no js"
+      ],
+      "usage": "animation-timeline: scroll() follows the nearest scroll container; for a whole page use scroll(root). animation-range ties each change to a stretch of scroll in pixels, so the big title has faded by 32px and the compact one is in by 52px; match these to your title's height. Supported in Chrome and Edge 115+, Safari 26+ and Firefox 159+. Elsewhere the @supports block is skipped and the bar simply shows the compact title and hairline all the time. Hide the compact copy from screen readers (aria-hidden) since the real heading stays in the page. Under reduced motion the titles only fade, without moving.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-29",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 2282,
+      "code": {
+        "html": "<div class=\"ux-header-condense\"><div class=\"ux-header-condense-scroller\" tabindex=\"0\" aria-label=\"Inbox, scroll to see the header condense\"><div class=\"ux-header-condense-bar\"><span aria-hidden=\"true\">Inbox</span></div><h4 class=\"ux-header-condense-title\">Inbox</h4><ul><li><b>Priya</b> Venue walkthrough moved to Friday</li><li><b>Design crit</b> Notes from Tuesday's review</li><li><b>Tomás</b> Can you sign off the invoice?</li><li><b>Calendar</b> Standup in 10 minutes</li><li><b>Ana</b> Photos from the offsite</li><li><b>Billing</b> Your receipt for December</li><li><b>Kai</b> Lunch tomorrow?</li></ul></div></div>\n",
+        "css": ".ux-header-condense { --ux-dur: 1ms; --ux-bg: #fff; width: 270px; height: 240px; overflow: hidden; border-radius: 16px; background: var(--ux-bg); box-shadow: 0 2px 10px rgba(0,0,0,.08); font: 400 .86rem/1.4 system-ui, sans-serif; color: #2a2733; }\n.ux-header-condense-scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; }\n.ux-header-condense-scroller:focus-visible { outline: 2px solid #7c5cff; outline-offset: -2px; border-radius: 16px; }\n.ux-header-condense-bar { position: sticky; z-index: 1; top: 0; display: grid; place-items: center; height: 44px; font-weight: 700; }\n.ux-header-condense-bar::before, .ux-header-condense-bar::after { content: \"\"; position: absolute; z-index: -1; inset: 0; background: var(--ux-bg); }\n.ux-header-condense-bar::after { inset: auto 0 0; height: 1px; background: rgba(0,0,0,.12); }\n.ux-header-condense-title { margin: 0; padding: 0 16px 8px; font: 800 1.7rem/1.1 system-ui, sans-serif; letter-spacing: -.02em; transform-origin: 16px 50%; }\n.ux-header-condense ul { margin: 0; padding: 0 16px 16px; list-style: none; }\n.ux-header-condense li { padding: 10px 0; border-top: 1px solid rgba(0,0,0,.07); color: #6b6676; }\n.ux-header-condense li b { display: block; color: #2a2733; }\n@supports (animation-timeline: scroll()) {\n  .ux-header-condense-bar span, .ux-header-condense-bar::after, .ux-header-condense-title { animation: linear both; animation-timeline: scroll(); }\n  .ux-header-condense-title { animation-name: ux-header-condense-out; animation-range: 0 32px; }\n  .ux-header-condense-bar span { animation-name: ux-header-condense-in; animation-range: 24px 52px; }\n  .ux-header-condense-bar::after { animation-name: ux-header-condense-show; animation-range: 24px 52px; }\n}\n@keyframes ux-header-condense-out { to { opacity: 0; transform: translateY(-6px) scale(.92); } }\n@keyframes ux-header-condense-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }\n@keyframes ux-header-condense-show { from { opacity: 0; } to { opacity: 1; } }\n@keyframes ux-header-condense-fade { to { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-header-condense-title { animation-name: ux-header-condense-fade; }\n  .ux-header-condense-bar span { animation-name: ux-header-condense-show; }\n}\n"
       }
     },
     {
@@ -4685,6 +4727,54 @@
         "html": "<div class=\"ux-text-scramble\">\n  <small>ROOM CODE</small>\n  <output>POOL-42</output>\n  <button type=\"button\">↻ New code</button>\n</div>\n",
         "css": ".ux-text-scramble { background: #142222; color: #baf6b4; padding: 22px; border-radius: 16px; font: bold 13px monospace; letter-spacing: 2px; }\n.ux-text-scramble output { display: block; margin: 10px 0 16px; font-size: 30px; }\n.ux-text-scramble button { color: #142222; background: #baf6b4; border-radius: 8px; padding: 10px 16px; border: 0; font: inherit; cursor: pointer; }\n.ux-text-scramble button:active { transform: translateY(2px); }\n@media (prefers-reduced-motion: reduce) { .ux-text-scramble button:active { transform: none; } }\n",
         "js": "function mount(root) {\n  const el = root.matches('.ux-text-scramble') ? root : root.querySelector('.ux-text-scramble');\n  const events = new AbortController();\n  const { signal } = events;\n  const out = el.querySelector('output');\n  const codes = ['POOL-42', 'MINT-58', 'DUNE-07', 'LIME-31'];\n  let index = 0, frame;\n  el.querySelector('button').addEventListener('click', () => {\n    cancelAnimationFrame(frame);\n    const code = codes[++index % codes.length];\n    const start = performance.now();\n    const duration = parseFloat(getComputedStyle(el).getPropertyValue('--ux-dur')) || 480;\n    const glyphs = 'ABCDEFGH23456789';\n    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;\n    out.setAttribute('aria-busy', 'true');\n    function draw(now) {\n      const count = reduced ? code.length : Math.floor((now - start) * code.length / duration);\n      out.textContent = Array.from(code, (c, i) => i < count || c === '-' ? c : glyphs[Math.floor(Math.random() * glyphs.length)]).join('');\n      if (count < code.length) frame = requestAnimationFrame(draw);\n      else out.setAttribute('aria-busy', 'false');\n    }\n    draw(start);\n  }, { signal });\n  return () => { events.abort(); cancelAnimationFrame(frame); };\n}\n"
+      }
+    },
+    {
+      "id": "theme-toggle",
+      "name": "Theme switch reveal",
+      "category": "feedback",
+      "summary": "A sun folds into a moon while the new background spreads in a circle from the switch, behind the text.",
+      "useWhen": "A light/dark switch in a header or settings panel, where the change should clearly come from the control that caused it.",
+      "avoidWhen": "Following the system setting automatically (switch instantly; nobody pressed anything) and theme pickers with more than two options; use a segmented control there.",
+      "trigger": "on-event",
+      "duration": "520ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "theme",
+        "dark mode",
+        "toggle",
+        "color scheme",
+        "icon morph"
+      ],
+      "usage": "The button is a toggle (aria-pressed) with a fixed label, so the state is announced without the icon. Here the circle is a transform-only layer inside a card. For a whole page, wrap the switch in document.startViewTransition() and, on transition.ready, animate clipPath from circle(0 at x y) to the farthest corner with pseudoElement: '::view-transition-new(root)' (Chrome and Edge 111+, Safari 18+, Firefox 144+); without it, switch instantly. Start from prefers-color-scheme, save the choice, and set color-scheme so scrollbars and form controls follow. Under reduced motion the circle is hidden and the colours crossfade.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "uxe curator",
+      "added": "2026-12-29",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "background-color",
+        "color",
+        "fill",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 4606,
+      "code": {
+        "html": "<div class=\"ux-theme-toggle\" data-theme=\"light\"><span class=\"ux-theme-toggle-wash\" aria-hidden=\"true\"></span><div class=\"ux-theme-toggle-row\"><span><strong>Appearance</strong><small>Saved on this device</small></span><button type=\"button\" class=\"ux-theme-toggle-btn\" aria-pressed=\"false\" aria-label=\"Dark theme\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><g class=\"ux-theme-toggle-rays\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4\"/></g><circle class=\"ux-theme-toggle-disc\" cx=\"12\" cy=\"12\" r=\"4.5\" fill=\"currentColor\"/><circle class=\"ux-theme-toggle-bite\" cx=\"12\" cy=\"12\" r=\"4.5\"/></svg></button></div><p>Late-night reading is easier on the eyes with a darker page.</p></div>\n",
+        "css": ".ux-theme-toggle { --ux-dur: 520ms; --ux-bg: #fbfaf7; --ux-fg: #2a2733; --ux-muted: #6b6676; --ux-btn: #efe9dd; position: relative; isolation: isolate; overflow: hidden; width: 248px; padding: 16px; border-radius: 18px; background: var(--ux-bg); color: var(--ux-fg); box-shadow: 0 2px 10px rgba(0,0,0,.08); font: 400 .88rem/1.45 system-ui, sans-serif; color-scheme: light; transition: color 240ms ease; }\n.ux-theme-toggle[data-theme=\"dark\"] { --ux-bg: #1d1b26; --ux-fg: #eeebf6; --ux-muted: #a9a4b8; --ux-btn: #2f2c3c; color-scheme: dark; }\n.ux-theme-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }\n.ux-theme-toggle-row strong { display: block; font-size: .98rem; }\n.ux-theme-toggle-row small, .ux-theme-toggle p { color: var(--ux-muted); transition: color 240ms ease; }\n.ux-theme-toggle p { margin: 12px 0 0; }\n.ux-theme-toggle-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ux-btn); color: inherit; cursor: pointer; transition: background-color 240ms ease, transform 140ms ease; }\n.ux-theme-toggle-btn:active { transform: scale(.92); }\n.ux-theme-toggle-btn:focus-visible { outline: 2px solid #7c5cff; outline-offset: 3px; }\n.ux-theme-toggle-btn svg > * { transform-box: fill-box; transform-origin: center; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), opacity 200ms ease; }\n.ux-theme-toggle-bite { fill: var(--ux-btn); transform: translate(14px, -14px); transition: fill 240ms ease; }\n.ux-theme-toggle-btn[aria-pressed=\"true\"] .ux-theme-toggle-rays { opacity: 0; transform: rotate(-90deg) scale(.4); }\n.ux-theme-toggle-btn[aria-pressed=\"true\"] .ux-theme-toggle-disc { transform: scale(1.75); }\n.ux-theme-toggle-btn[aria-pressed=\"true\"] .ux-theme-toggle-bite { transform: translate(4px, -4px) scale(1.45); }\n.ux-theme-toggle-wash { position: absolute; z-index: -1; left: 0; top: 0; width: var(--ux-d, 0); aspect-ratio: 1; border-radius: 50%; background: var(--ux-wash, transparent); transform: translate(-50%, -50%) translate(var(--ux-x, 0), var(--ux-y, 0)) scale(0); pointer-events: none; }\n.ux-theme-toggle.is-washing .ux-theme-toggle-wash { animation: ux-theme-toggle-wash var(--ux-dur) cubic-bezier(.4,0,.2,1) forwards; }\n@keyframes ux-theme-toggle-wash { to { transform: translate(-50%, -50%) translate(var(--ux-x, 0), var(--ux-y, 0)) scale(1); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-theme-toggle-wash { display: none; }\n  .ux-theme-toggle { transition: color 200ms ease, background-color 200ms ease; }\n  .ux-theme-toggle-btn svg > * { transition: opacity 200ms ease; }\n}\n",
+        "js": "// Flips the theme, then grows a circle of the new background out of the switch, behind the text.\n// The circle is transform-only; under reduced motion it is hidden and the colours crossfade instead.\nfunction mount(root) {\n  const el = root.matches('.ux-theme-toggle') ? root : root.querySelector('.ux-theme-toggle');\n  const btn = el.querySelector('.ux-theme-toggle-btn');\n  const wash = el.querySelector('.ux-theme-toggle-wash');\n  const done = () => { el.classList.remove('is-washing'); el.style.removeProperty('background'); };\n  const flip = () => {\n    const dark = btn.getAttribute('aria-pressed') !== 'true';\n    const animate = getComputedStyle(wash).display !== 'none';\n    if (animate) {\n      done();\n      const box = el.getBoundingClientRect(), b = btn.getBoundingClientRect();\n      const x = b.left + b.width / 2 - box.left, y = b.top + b.height / 2 - box.top;\n      const r = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));\n      el.style.background = getComputedStyle(el).backgroundColor; // hold the old colour under the circle\n      el.style.setProperty('--ux-x', x + 'px'); el.style.setProperty('--ux-y', y + 'px'); el.style.setProperty('--ux-d', 2 * r + 'px');\n    }\n    btn.setAttribute('aria-pressed', String(dark));\n    el.dataset.theme = dark ? 'dark' : 'light';\n    if (animate) { el.style.setProperty('--ux-wash', getComputedStyle(el).getPropertyValue('--ux-bg')); void wash.offsetWidth; el.classList.add('is-washing'); }\n  };\n  wash.addEventListener('animationend', done);\n  btn.addEventListener('click', flip);\n  const t = setInterval(flip, 2200);\n  const stop = () => clearInterval(t);\n  el.addEventListener('pointerdown', stop, { once: true });\n  el.addEventListener('keydown', stop, { once: true });\n  return () => { stop(); btn.removeEventListener('click', flip); wash.removeEventListener('animationend', done); el.removeEventListener('pointerdown', stop); el.removeEventListener('keydown', stop); };\n}\n"
       }
     },
     {
