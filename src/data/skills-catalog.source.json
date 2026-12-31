@@ -1,6 +1,6 @@
 {
   "repo": "sidhanshumonga/uxe-skills",
-  "path": "plugins/ui-motion/skills/motion/catalog.json",
-  "commit": "6c8550731560cdbd2520d4bcea1afe9404e11e9d",
+  "path": "catalog.json",
+  "commit": "d6cb2d985bf93804baa4b1a0347b5de76ccad0c1",
   "from": "local-checkout"
 }
